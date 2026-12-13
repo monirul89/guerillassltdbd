@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %} {{ service.title }} {% endblock %}
+{% load static %}
+{% block content %}
+
+<section class="service-details">
+    <div class="container">
+        <div class="details-content">
+            <div class="title">
+                <h2 class="ubuntu-medium">{{ service.category.name }}</h2>
+            </div>
+            <div class="details-content-body">
+                <div class="content-details">
+                    <div class="details-image">
+                        {% if service.image %}
+                            <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="details-text">
+                        <h4>{{ service.title }}</h4>
+                        <p>{{ service.description|safe }}</p>
+                    </div>
+                </div>
+                <div class="content-similar">
+                    <h4>Similar Services</h4>
+                    <div class="similar-articles">
+                        {% for similar in similar_service %}
+                        <div class="similar-item">
+                            <a href="{% url 'services_detail' similar.slug %}">
+                                <div class="similar-image">
+                                    {% if similar.image %}
+                                        <img src="{{ similar.image.url }}" alt="{{ similar.title }}">
+                                    {% endif %}
+                                </div>
+                                <h5>{{ similar.title }}</h5>
+                                <p>{{ similar.short_description|truncatewords:30 }}</p>
+                                <p><strong><span class="event"> {{ similar.category.name }} </span></strong></p>
+                            </a>
+                        </div>
+                        {% empty %}
+                        <p>No similar services available.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scriptLink %}
+<!-- Add custom JS if needed -->
+{% endblock %}

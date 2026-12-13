@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block title %} Services {% endblock %}
+{% load static %}
+
+{% block linkStyle %}
+<style>
+    /* Initial state - hidden */
+    .success-image, 
+    .success-text-box {
+        transition: all 1s ease-out;
+    }
+    
+    .success-image {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    
+    .success-text-box {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    
+    /* Animated state - visible */
+    .animate-in .success-image {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    
+    .animate-in .success-text-box {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    /* Add this to your existing CSS */
+@media (prefers-reduced-motion: no-preference) {
+    .success-story-section {
+        animation-delay: calc(var(--scroll) * -1s);
+    }
+    
+    .success-image {
+        animation: slideInFromLeft 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 40%;
+    }
+    
+    .success-text-box {
+        animation: slideInFromRight 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 40%;
+    }
+    
+    @keyframes slideInFromLeft {
+        from {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideInFromRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+<form method="POST" action="{% url 'mail_send_b' %}">
+    {% csrf_token %}
+    <button type="submit" class="primary-button">
+        Send Mail
+    </button>
+</form>
+<!-- services-box1 -->
+{% for service in services %}
+    
+    <section class="services-section services-box{{ forloop.counter }}" id="services-box{{ forloop.counter }}">
+        <div class="container">
+
+            {% if forloop.counter|divisibleby:2 %}
+            <div class="business-process"  style="background-color: #E1ECF1;">
+                <div class="services-image">
+                    <!-- Display the service image if available -->
+                    {% if service.image %}
+                    <img src="/media/{{ service.image }}" alt="Default Image">
+                        {% comment %} <img src="{{ service.image.url }}" alt="{{ service.title }}"> {% endcomment %}
+                    {% else %}
+                        <img src="{% static 'images/default-service-image.png' %}" alt="Default Image">
+                    {% endif %}
+                </div>
+                <div class="services-text">
+                    <h3>{{ service.title }}</h3>
+                    {% comment %} <div class="text-group">
+                        <p>{{ service.short_description }}</p>
+                    </div> {% endcomment %}
+                    <div class="text-group">
+                        {{ service.description|safe }} <!-- Render the CKEditor content -->
+                    </div>
+                    <div class="text-group">
+                        <p><strong>Price:</strong> {% if service.price %} ${{ service.price }} {% else %} Contact for pricing {% endif %}</p>
+                    </div>
+                    <div class="text-group">
+                        <div class="touch-button">
+                            <a class="primary-button" href="#get-in-touch">Get in touch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="business-process" style="background-color: #C3DCE5;">
+                <div class="services-image">
+                    <!-- Display the service image if available -->
+                    {% if service.image %}
+                    <img src="/media/{{ service.image }}" alt="Default Image">
+                        {% comment %} <img src="{{ service.image.url }}" alt="{{ service.title }}"> {% endcomment %}
+                    {% else %}
+                        <img src="{% static 'images/default-service-image.png' %}" alt="Default Image">
+                    {% endif %}
+                </div>
+                <div class="services-text">
+                    <h3>{{ service.title }}</h3>
+                    {% comment %} <div class="text-group">
+                        <p>{{ service.short_description }}</p>
+                    </div> {% endcomment %}
+                    <div class="text-group">
+                        {{ service.description|safe }} <!-- Render the CKEditor content -->
+                    </div>
+                    <div class="text-group">
+                        <p><strong>Price:</strong> {% if service.price %} ${{ service.price }} {% else %} Contact for pricing {% endif %}</p>
+                    </div>
+                    <div class="text-group">
+                        <div class="touch-button">
+                            <a class="primary-button" href="#get-in-touch">Get in touch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+        </div>
+    </section>    
+{% endfor %}
+
+
+
+<!-- Get in Touch -->
+<section class="contact-section">
+    <div class="getIn-touch-service" id="get-in-touch">
+        <div class="container">
+            <div class="contact-box">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+
+                <div class="title">
+                    <h2 class="ubuntu-medium">Get in Touch</h2>
+                </div>
+                <div class="contact">
+                    <form method="post" id="inquiriesForm">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors|striptags }}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="contact-us">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="text" name="first_name" placeholder="First Name" maxlength="100" required="" id="id_first_name">
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="last_name" placeholder="Last Name" maxlength="100" required="" id="id_last_name">                                    
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="email" name="email" placeholder="Email Address" maxlength="150" id="id_email">                                    
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="phone" placeholder="Phone Number" maxlength="15" id="id_phone">                                    
+                                </div>
+                            </div>
+                            <!-- Display Service Dropdown -->
+                                <div class="form-group">
+                                    <div class="input-group-full">
+                                        <select name="service" id="id_service" required>
+                                            <option value="">Select a Service</option>
+                                            <option value="01">01</option>
+                                            {% for service in services %}
+                                                <option value="{{ service.id }}">{{ service.title }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            <div class="form-group">
+                                <textarea name="message" cols="40" rows="10" placeholder="Message" id="id_message"></textarea>                                
+                            </div> 
+                            <div class="display-flex text-center">
+                                <button type="submit" class="primary-button">Submit</button>
+                            </div>                                
+                        </div>
+                    </form>
+                </div>                    
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const successSection = document.querySelector('.success-story-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, {
+            threshold: 0.2 // Trigger when 20% of element is visible
+        });
+        
+        observer.observe(successSection);
+    });
+</script>
+{% endblock %}

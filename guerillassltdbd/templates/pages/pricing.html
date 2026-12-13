@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %} Home {% endblock %}
+{% load static %}
+{% block content %}
+
+<section class="price-section">
+    <div class="price-service">
+        <div class="container">
+            <div class="price-box">
+                <div class="title">
+                    <h2 class="desktop ubuntu-medium">Let’s Price Your Support Plan</h2>
+                    <h2 class="mobile ubuntu-medium">Let’s Price Your <br>Support Plan</h2>
+                    <p>Create a tailored server request with TTG.<br>
+                        We’re here to back you up every step of the way</p>
+                    <div class="touch-button">
+                        <button class="button primary-button" onclick="get_quote()">Get Quote</button>
+                    </div>
+                </div>
+                   
+                 
+                    <div class="price-list pricing-plans">
+                        {% for plan in price_plans %}
+                            {% if forloop.counter|divisibleby:2 %}
+                                <div class="price-item price-item-fill">
+                                    <h4>
+                                        <img src="/media/{{ plan.image }}" alt="TTG"> 
+                                        {{ plan.title }} 
+                                    </h4>
+                                    {% comment %} <h6>Starts at {{ plan.price }}/Hr</h6>  {% endcomment %}
+                                    <p>{{ plan.description|safe }}</p> 
+                                    <div class="touch-button">
+                                        <a class="button secondary-button" onclick="get_quote()">Get Quote</a>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="price-item price-item-white">
+                                    <h4>
+                                        <img src="/media/{{ plan.image }}" alt="TTG"> 
+                                        {{ plan.title }} 
+                                    </h4>
+                                    {% comment %} <h6>Starts at {{ plan.price }}/Hr</h6>  {% endcomment %}
+                                    <p>{{ plan.description|safe }}</p> 
+                                    <div class="touch-button">
+                                        <a class="button secondary-button" onclick="get_quote()">Get Quote</a>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% empty %}
+                            <div class="price-item price-item-white">
+                                <h4>
+                                    <img src="{% static 'icons/Black(2).svg' %}" alt="TTG"> 
+                                    No pricing plans available at the moment.
+                                </h4>
+                                {% comment %} <h6>Starts at 0/Hr</h6>  {% endcomment %}
+                                <p>No pricing plans available at the moment.</p> 
+                                <div class="touch-button">
+                                    <a class="button secondary-button" onclick="get_quote()">Get Quote</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div class="get-quote" id="get-quote">
+    <div class="contact get-quote-popup">
+        <form method="post" id="get-quote-popup-form">
+            <button class="close" onclick="popup_close()"><img src="{% static 'icons/Close.png' %}" alt="TTG"></button>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors|striptags }}
+                </div>
+            {% endif %}
+            
+            <div class="contact-us">
+                <div class="form-group">
+                    <div class="input-group">
+                        <input type="text" name="first_name" placeholder="First Name" maxlength="100" required="" id="id_first_name">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="last_name" placeholder="Last Name" maxlength="100" required="" id="id_last_name">                                    
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email Address" maxlength="150" id="id_email">                                    
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="phone" placeholder="Phone Number" maxlength="15" id="id_phone">                                    
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" cols="40" rows="10" placeholder="Message" id="id_message"></textarea>                                
+                </div> 
+                <div class="display-flex text-center">
+                    <button type="submit" class="primary-button">Submit</button>
+                </div>                                
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    function get_quote() {
+        document.getElementById('get-quote').style.display = 'block';
+    }
+    function popup_close(){
+        document.getElementById('get-quote').style.display = 'none';
+    }
+</script>
+
+
+{% endblock %}

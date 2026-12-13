@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %} Blogs {% endblock %}
+{% load static %}
+{% block content %}
+
+<section class="blogs-section">
+    <div class="container">
+        <div class="blogs">
+            <div class="title">
+                <h2 class="ubuntu-medium">Blogs</h2>
+            </div>
+            <div class="blogs-top">
+                <select name="category_name" id="category_name">
+                    <option value="All" selected>All</option>
+                    <option value="BPO">BPO</option>
+                    <option value="WEBSITE">WEBSITE</option>
+                    <option value="TRENDS">TRENDS</option>
+                    <option value="SKILLS">SKILLS</option>
+                </select>
+            </div>
+
+            <div class="blogs-list-area">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="all">
+                        {% if blog_list %}
+                        <div class="blog-list">
+                            {% for blog in blog_list %}
+                            <div class="blog-item">
+                                <a href="{% url 'blog_detail' blog.category.slug blog.slug %}">
+                                    <div class="blog-image"><img src="{{ blog.image.url }}" alt="{{ blog.title }}"></div>
+                                    <h5>{{ blog.title }}</h5>
+                                    <p>{{ blog.short_description|truncatewords:30 }} </p>
+                                    <p><strong><span class="event"> {{ blog.category.name }} </span> | <span class="date">{{ blog.created_at|date:"M d, Y" }}</span></strong></p>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="no-blogs">
+                            <p>No blogs available at the moment.</p>
+                        </div>
+
+                        {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block scriptLink %}
+<script>
+    const tabs = document.querySelectorAll('.tab');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active classes
+        tabs.forEach(t => t.classList.remove('active'));
+        panes.forEach(p => p.classList.remove('active'));
+
+        // Add active class to clicked tab and its pane
+        tab.classList.add('active');
+        document.getElementById(tab.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+  </script>
+{% endblock %}

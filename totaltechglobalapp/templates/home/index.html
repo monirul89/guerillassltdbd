@@ -1,0 +1,574 @@
+{% extends "base.html" %}
+{% block title %} Home {% endblock %}
+{% load static %}
+
+
+{% block linkStyle %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link href="{% static 'css/home.css' %}" rel="stylesheet" crossorigin="anonymous">
+{% endblock %}
+
+
+{% block content %}
+<!-- Hero section -->
+
+<section class="artical hero-section" style="background-color: rgba(255, 255, 0, .2);">
+    <div class="hero-container">
+        <div class="banner-box">
+            <!-- banner-TTG.jpg -->
+            <div class="swiper hero-banner-swiper">
+                <div class="swiper-wrapper">
+                    
+                    {% for banner in banners %}                    
+                        <div class="swiper-slide">
+                            <a href="#">
+                                <img class="desktop" src="https://totaltechglobal.com/media/{{ banner.desktop_file }}" alt="{{ banner.title }}">
+                                <img class="mobile" src="https://totaltechglobal.com/media/{{ banner.mobile_file }}" alt="{{ banner.title }}">
+                            </a>
+                        </div>
+                    {% empty %}
+                        <div class="swiper-slide">
+                            <a href="#">
+                                <img class="desktop" src="{% static 'images/banner/banner-web.jpg' %}" alt="TTG">
+                                <img class="mobile" src="{% static 'images/banner/banner-mobile.png' %}" alt="TTG">
+                            </a>
+                        </div>
+                    {% endfor %}
+
+                </div>
+                <!-- <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div> -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT TTG -->
+<section class="success-story-section">
+    <div class="container">
+        <div class="success-content">
+            <div class="success-text">
+                <div class="success-image">
+                    <img class="desktop" src="{% static 'images/success-story-desktop.png' %}" alt="TTG">
+                    <img class="mobile" src="{% static 'images/success-story-mobile.png' %}" alt="TTG">
+                </div>
+                <div class="success-box">
+                    <div class="success-image-box"></div>
+                    <div class="success-text-box">
+                        <div class="success-about-text">
+                            <p class="sub-title">ABOUT TTG</p>
+                            <h3>Building Digital Success<br>
+                                Through People and Tech</h3>
+                            <p>At Total Tech Global (TTG), we empower businesses with innovative technology and human-focused solutions. Our services include BPO, software development, IT staffing, and digital marketing—scalable and tailored to your needs. With 24/7 global support, we help startups and enterprises accelerate growth through smart, cost-effective digital transformation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clients Satisfaction -->
+<section class="clients-satisfaction">
+    <div class="container">
+        <div class="col-sm-12">
+            <div class="satisfaction-box">
+                <div class="satisfaction-list slider-wrap">
+
+                    <div class="satisfaction-item">
+                        <h2 class="projects-delivered" id="projects-delivered">100+</h2>
+                        <h4>Projects Delivered</h4>
+                    </div>
+
+                    <div class="satisfaction-item">
+                        <h2 class="customer-support" id="customer-support">24/7</h2>
+                        <h4>Customer Support</h4>
+                    </div>
+
+                    <div class="satisfaction-item">
+                        <h2 class="global-clients" id="global-clients">30+</h2>
+                        <h4>Global Clients Served</h4>
+                    </div>
+
+                    <div class="satisfaction-item">
+                        <h2 class="retention-rate" id="retention-rate">92%</h2>
+                        <h4>Client Retention Rate</h4>
+                    </div>
+
+                    <div class="satisfaction-item">
+                        <h2 class="projects-delivered" id="projects-delivered">100+</h2>
+                        <h4>Projects Delivered</h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Services -->
+<section class="our-services-section">
+    <div class="container">
+        <div class="our-services-content">
+            <div class="client-title">
+                <h3 class="ubuntu-medium">Our Services </h3>
+            </div>
+            <div class="our-services">
+               
+                <div class="our-services-right">
+                    <ul>
+                        {% for service in service_list %}
+                          
+                            <li><a href="/services/#services-box{{forloop.counter}}"><img src="/media/{{ service.image }}" alt="ttg"></a></li>
+                           
+                        {% endfor %}
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clients Content -->
+{% if client_test_monials %}
+<section class="clients-section">
+    <div class="container">
+        <div class="clients-content">
+            <div class="client-title">
+                <p>A Top-Rated Digital Partner, Trusted by Clients Worldwide</p>
+                <h3 class="ubuntu-medium">Let’s Hear What Our Clients Have to Say About Us!</h3>
+            </div>
+            <div class="clients-text">
+                <div class="swiper clientsBox">
+                    <div class="swiper-wrapper">
+
+                        {% for testimonial in client_test_monials %}
+                        
+                        <div class="swiper-slide">
+                            <div class="clients-box">
+                                <div class="clients-image-box">
+                                    {% if testimonial.image %}
+                                        <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}">
+                                    {% else %}
+                                        <img src="{% static 'images/default-image.png' %}" alt="Default image">
+                                    {% endif %}
+                                </div>
+                                <div class="clients-text-box">
+                                    <p><strong>{{ testimonial.name }}</strong></p>
+                                    <p>"{{ testimonial.message }}"</p>
+                                    <ul>
+                                        {% for i in 1..testimonial.rating %}
+                                            <li><img src="{% static 'icons/star-icon.png' %}" alt="Star"></li>
+                                        {% endfor %}
+                                        
+                                        {% for i in testimonial.rating..5 %}
+                                            <li><img src="{% static 'icons/empty-star-icon.png' %}" alt="Empty Star"></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% endfor %}
+
+                        {% for testimonial in client_test_monials %}
+                        
+                        <div class="swiper-slide">
+                            <div class="clients-box">
+                                <div class="clients-image-box">
+                                    {% if testimonial.image %}
+                                        <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}">
+                                    {% else %}
+                                        <img src="{% static 'images/default-image.png' %}" alt="Default image">
+                                    {% endif %}
+                                </div>
+                                <div class="clients-text-box">
+                                    <p><strong>{{ testimonial.name }}</strong></p>
+                                    <p>"{{ testimonial.message }}"</p>
+                                    <ul>
+                                        {% for i in 1..testimonial.rating %}
+                                            <li><img src="{% static 'icons/star-icon.png' %}" alt="Star"></li>
+                                        {% endfor %}
+                                        
+                                        {% for i in testimonial.rating..5 %}
+                                            <li><img src="{% static 'icons/empty-star-icon.png' %}" alt="Empty Star"></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+                    
+                    <div class="swiper-button-next">
+                        <img src="{% static 'icons/right-arrow.png' %}" alt=">">
+                    </div>
+                    <div class="swiper-button-prev">
+                        <img src="{% static 'icons/left-arrow.png' %}" alt="<">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Clients Content -->
+<section class="clients-section">
+    <div class="container">
+        <div class="clients-content">
+            <div class="client-title">
+                <h3 class="ubuntu-medium">Major Clients</h3>
+            </div>
+            <div class="clients-text">
+                <div class="swiper majarClients">
+                    <div class="swiper-wrapper">
+
+    
+                        
+                        {% for client in major_clients %}
+                            <div class="swiper-slide">
+                                <div class="clients-box">
+                                    <div class="majar-clients-image">
+                                        {% if client.logo %}
+                                            <img src="{{ client.logo.url }}" alt="{{ client.name }}">
+                                        {% else %}
+                                            <img src="{% static 'images/clients/default-logo.png' %}" alt="{{ client.name }}">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="digital-partner-section">
+    <div class="container">
+        <div class="digital-partner-content">
+            <div class="client-title">
+                <h3 class="ubuntu-medium">Technologies & Platforms We Work With</h3>
+            </div>
+            <div class="digital-partner-box">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#frontend" type="button" role="tab" aria-controls="frontend" aria-selected="true">Frontend</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="backend-tab" data-bs-toggle="tab" data-bs-target="#backend" type="button" role="tab" aria-controls="backend" aria-selected="false">Backend</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="mobile-tab" data-bs-toggle="tab" data-bs-target="#mobile" type="button" role="tab" aria-controls="mobile" aria-selected="false">Mobile</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cloud-tab" data-bs-toggle="tab" data-bs-target="#cloud" type="button" role="tab" aria-controls="cloud" aria-selected="true">Cloud</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="devOps-tab" data-bs-toggle="tab" data-bs-target="#devOps" type="button" role="tab" aria-controls="devOps" aria-selected="false">DevOps</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="emergingtech-tab" data-bs-toggle="tab" data-bs-target="#emergingtech" type="button" role="tab" aria-controls="emergingtech" aria-selected="false">Emerging Tech</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="frontend" role="tabpanel" aria-labelledby="frontend-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/1-19.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/2-19.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/3-18.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/4-14.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/5-10.jpg' %}" alt="Digital">
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="backend" role="tabpanel" aria-labelledby="backend-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/1-20.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/2-20.jpg' %}" alt="Digital">
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="mobile" role="tabpanel" aria-labelledby="mobile-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/3-21.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/4-17.jpg' %}" alt="Digital">
+                        </div>
+                        
+                    </div>
+                    <div class="tab-pane fade" id="cloud" role="cloud" aria-labelledby="cloud-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/1-25.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/2-26.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/5-16.jpg' %}" alt="Digital">
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="devOps" role="tabpanel" aria-labelledby="devOps-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/Screenshot_1-2.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/Screenshot_3.jpg' %}" alt="Digital">
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="emergingtech" role="tabpanel" aria-labelledby="emergingtech-tab">
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/ai.jpg' %}" alt="Digital">
+                        </div>
+                        <div class="digital-image">
+                            <img src="{% static 'images/degital/2-216.jpg' %}" alt="Digital">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>         
+
+<!-- Get in Touch -->
+<section class="contact-section">
+    <div class="getIn-touch-service" id="get-in-touch">
+        <div class="container">
+            <div class="contact-box">
+                <div class="title">
+                    <h2 class="ubuntu-medium">Get in Touch</h2>
+                </div>
+                <div class="contact">
+                    <form action="{% url 'contact_us' %}" method="post">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors|striptags }}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="contact-us">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="text" name="first_name" placeholder="First Name" maxlength="100" required="" id="id_first_name">
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="last_name" placeholder="Last Name" maxlength="100" required="" id="id_last_name">                                    
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="email" name="email" placeholder="Email Address" maxlength="150" id="id_email">                                    
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="phone" placeholder="Phone Number" maxlength="15" id="id_phone">                                    
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" cols="40" rows="10" placeholder="Message" id="id_message"></textarea>                                
+                            </div> 
+                            <div class="display-flex text-center">
+                                <button type="submit" class="primary-button">Submit</button>
+                            </div>                                
+                        </div>
+                    </form>
+                </div>                    
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="popup-home" style="display: none;">
+    <div class="reserve-popup-box">
+        <div class="reserve-content">
+            <form method="post" action="{% url 'submit_consultation' %}">
+                {% csrf_token %}
+                <span class="close">x</span>
+                <h3>Claim Your Free Consultation Today!</h3>
+                <p> ⚠ Limited Slots Available - Reserve Now!</p>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Name" name="name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Phone" name="phone" required>
+                </div>
+                <div class="input-group">
+                    <textarea class="form-control" placeholder="Message" name="message" rows="3"></textarea>
+                </div>
+                <div class="input-group" style="margin-bottom: 0;text-align: center; display: flex; justify-content: center;">
+                    <button class="button primary-button" type="submit"> Reserve My Slot!</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block scriptLink %}
+<!-- Swiper For Home JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+       // document.getElementById("home-page").classList.add("active");
+        
+        var bannerHero = new Swiper(".bannerSwiper", {
+            slidesPerView: "auto",
+            spaceBetween: 15,
+            autoplay: {
+                delay: 5500,
+                disableOnInteraction: false,
+            },
+            /* pagination: {
+                el: ".banner-box .swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".banner-box .swiper-button-next",
+                prevEl: ".banner-box .swiper-button-prev",
+            },*/
+        });
+        
+        var clientsBox = new Swiper(".clientsBox", {
+            slidesPerView: 1,
+            spaceBetween: 10,
+            autoplay: {
+                delay: 5500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 1,
+                    spaceBetween: 40,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 50,
+                },
+            },
+        });
+
+        var majarClients = new Swiper(".majarClients", {
+            slidesPerView: 2,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 5500,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 40,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 40,
+                },
+                1280: {
+                    slidesPerView: 6,
+                    spaceBetween: 40,
+                },
+            },
+        });
+
+        const counters = [
+        { id: "projects-delivered", endValue: 100, suffix: "+" },
+        { id: "customer-support", endValue: 24, suffix: "/7" },
+        { id: "global-clients", endValue: 30, suffix: "+" },
+        { id: "retention-rate", endValue: 92, suffix: "%" }
+        ];
+    
+        const duration = 3000; // total time in ms
+    
+        counters.forEach(counter => {
+        const element = document.getElementById(counter.id);
+        const startValue = 0;
+        const range = counter.endValue - startValue;
+        const incrementTime = 30; // update every 30ms
+        const steps = Math.floor(duration / incrementTime);
+        let currentStep = 0;
+    
+        const timer = setInterval(() => {
+            currentStep++;
+            const currentValue = Math.round(startValue + (range * currentStep) / steps);
+            element.textContent = currentValue + counter.suffix;
+            if (currentStep >= steps) {
+            clearInterval(timer);
+            element.textContent = counter.endValue + counter.suffix; // ensure final value
+            }
+        }, incrementTime);
+        });
+
+
+
+
+        const popup = document.querySelector('.popup-home');
+        const closeBtn = document.querySelector('.close');
+        const reserveContent = document.querySelector('.reserve-content');
+        /*window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY || window.pageYOffset;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollPercentage = (scrollPosition / (documentHeight - windowHeight)) * 100;
+            if (scrollPercentage >= 90 && scrollPercentage <= 95) {
+                popup.style.display = 'block';
+            }
+        });*/
+        setTimeout(function(){
+            popup.style.display = 'block';
+        }, 10000);
+        
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                popup.style.display = 'none';
+            });
+        }
+        
+        // Close popup when clicking outside reserve-content
+        document.addEventListener('click', function(event) {
+            if (popup.style.display === 'block' && !reserveContent.contains(event.target) && !event.target.classList.contains('close')) {
+                popup.style.display = 'none';
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", function () {
+            const el = document.getElementById("home-page");
+            if(el) {
+                el.classList.add("active");
+            }
+        });
+    });
+    </script>
+{% endblock %}

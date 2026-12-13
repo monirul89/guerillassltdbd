@@ -1,0 +1,55 @@
+
+{% load static %}
+{% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+{% endfor %}
+
+<footer class="section-footer">
+    <div class="container">
+        <div class="footer-area">
+            <div class="footer-box">
+                <div class="company-info">
+                    <a href="/"><img src="{% static 'images/logo/ttg-white.png' %}" alt=""></a>
+                    <div class="address_group">
+                        <ul>
+                            <li style="padding-right: 0;display: block;width: auto;"><br>Kha-215/2, JS tower (5th Floor) Progoti Sarani</li>
+                            <li>Dhaka-1212, Bangladesh</li> <br>
+                    
+                            <li style="padding-right: 0;display: block;width: auto;">Ekenäsgatan 11, Borås 504 55, Sweden</li>
+                            <li>Sweden</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-box footer-content">
+                <div class="footer-content-menu">
+                    <div class="footer-menu">
+                        <ul>
+                            <li><a class="footer-item" href="/">Home</a></li>
+                            <li><a class="footer-item" href="/services">Service</a></li>
+                            <li><a class="footer-item" href="/pricing">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-menu">
+                        <ul>
+                            <li><a class="footer-item" href="/about">About Us</a></li>
+                            <li><a class="footer-item" href="/contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-box news-letter-box">
+                <div class="news-letter">
+                    <p>Sign up for Newsletter</p>
+                    <div class="new-box-area">
+                        <form action="{% url 'news_letter' %}" method="post">
+                            {% csrf_token %}
+                            <input type="email" id="news-letter" name="email" id="news-letter" placeholder="Email Address"><br>
+                            <button type="submit" name="Subscribe" onclick="subscribeNewsletter()"><img src="{% static 'icons/news-letter-arrow.svg' %}" alt=""></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

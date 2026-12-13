@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon and Manifest -->
+    <link rel="shortcut icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'icons/favicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'icons/favicon/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'icons/favicon/site.webmanifest' %}">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+    <!-- Dynamic Page Title -->
+    <title>
+        {% if seo_meta and seo_meta.meta_title %}
+            {{ seo_meta.meta_title }}
+        {% else %}
+            {% block title %}Default Site Title{% endblock %}
+        {% endif %}
+    </title>
+
+    <!-- Dynamic Meta Tags -->
+    {% block metaTag %}
+        {% if seo_meta and seo_meta.meta_description %}
+            <meta name="description" content="{{ seo_meta.meta_description|striptags }}">
+        {% endif %}
+        {% if seo_meta and seo_meta.meta_keywords %}
+            <meta name="keywords" content="{{ seo_meta.meta_keywords }}">
+        {% endif %}
+        <link rel="canonical" href="{% if seo_meta and seo_meta.canonical_url %}{{ seo_meta.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+
+        <!-- Open Graph Meta Tags -->
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ seo_meta.meta_title|default:'Default Site Title' }}">
+        <meta property="og:description" content="{{ seo_meta.meta_description|striptags|default:'Default site description' }}">
+        <meta property="og:url" content="{{ request.build_absolute_uri }}">
+        {% if seo_meta and seo_meta.meta_image %}
+            <meta property="og:image" content="{{ seo_meta.meta_image.url }}">
+        {% endif %}
+
+        <!-- Twitter Card Meta Tags -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ seo_meta.meta_title|default:'Default Site Title' }}">
+        <meta name="twitter:description" content="{{ seo_meta.meta_description|striptags|default:'Default site description' }}">
+        {% if seo_meta and seo_meta.meta_image %}
+            <meta name="twitter:image" content="{{ seo_meta.meta_image.url }}">
+        {% endif %}
+
+        {% if seo_meta and seo_meta.json_ld %}
+        <script type="application/ld+json">
+        {{ seo_meta.json_ld|safe }}
+        </script>
+        {% endif %}
+
+    {% endblock %}
+
+    
+
+    <!-- Core CSS -->
+    <link href="{% static 'css/normalize.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'css/bootstrap/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'css/taltechglobal.css' %}" rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Page-Specific Styles -->
+    {% block linkStyle %}{% endblock %}
+</head>
+
+<body>
+    <!-- Header -->
+    {% include "partials/header.html" %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% include "partials/footer.html" %}
+
+    <!-- Core JS -->
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery-3.7.1.min.js' %}" crossorigin="anonymous"></script>
+    {% comment %} <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> {% endcomment %}
+    <script src="{% static 'js/taltechglobal.js' %}"></script>
+
+    <!-- Page-Specific Scripts -->
+    {% block scriptLink %}{% endblock %}
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const pathname = window.location.pathname;
+            console.log("Current URL:", pathname);
+            const navLinks = document.querySelectorAll(".nav-menu ul li a");
+            navLinks.forEach(link => {
+                let dataId = link.getAttribute("data-id");
+                const formattedDataId = '/' + dataId + '/';
+                const dataPath = '/' + dataId;
+                const home="/"
+        
+                if (pathname == formattedDataId || pathname == dataPath) {
+                    console.log("Matched: pathname ===", pathname);
+                    link.classList.add("active");
+                } else {
+                    link.classList.remove("active");
+                }
+            });
+        });
+    </script>
+    
+    
+</body>
+</html>

@@ -1,0 +1,531 @@
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:1412][21936] Child process with pid: 21952 was killed by signal: 15, core dumped: no
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/base.css
+Not Found: /static/js/bootstrap.min.js.map
+Not Found: /static/css/bootstrap/bootstrap.min.css.map
+Not Found: /static/admin/css/base.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/js/theme.js
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/css/dark_mode.css
+Not Found: /static/admin/css/nav_sidebar.css
+Not Found: /static/admin/css/login.css
+Not Found: /static/admin/css/responsive.css
+Not Found: /static/admin/js/nav_sidebar.js
+Not Found: /static/admin/js/theme.js
+Not Found: /static/css/bootstrap/bootstrap.min.css.map
+Not Found: /static/js/bootstrap.min.js.map
+Not Found: /favicon.ico
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Internal Server Error: /admin/guerillassltdbd/banner/
+Traceback (most recent call last):
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/handlers/exception.py", line 56, in inner
+    response = get_response(request)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/handlers/base.py", line 222, in _get_response
+    response = response.render()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    with context.bind_template(self):
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/alt/python313/lib64/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/context.py", line 260, in bind_template
+    processors = template.engine.template_context_processors + self._processors
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/engine.py", line 118, in template_context_processors
+    return tuple(import_string(path) for path in context_processors)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/engine.py", line 118, in <genexpr>
+    return tuple(import_string(path) for path in context_processors)
+                 ~~~~~~~~~~~~~^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/opt/alt/python313/lib64/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobalapp/context_processors.py", line 1, in <module>
+    from .models import SEO
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobalapp/models.py", line 18, in <module>
+    class Article(models.Model):
+    ...<2 lines>...
+        text = RichTextUploadingField()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/db/models/base.py", line 137, in __new__
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Model class totaltechglobalapp.models.Article doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.
+Internal Server Error: /admin/
+Traceback (most recent call last):
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/handlers/exception.py", line 56, in inner
+    response = get_response(request)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/handlers/base.py", line 222, in _get_response
+    response = response.render()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    with context.bind_template(self):
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/alt/python313/lib64/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/context.py", line 260, in bind_template
+    processors = template.engine.template_context_processors + self._processors
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/engine.py", line 118, in template_context_processors
+    return tuple(import_string(path) for path in context_processors)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/template/engine.py", line 118, in <genexpr>
+    return tuple(import_string(path) for path in context_processors)
+                 ~~~~~~~~~~~~~^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/opt/alt/python313/lib64/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobalapp/context_processors.py", line 1, in <module>
+    from .models import SEO
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobalapp/models.py", line 18, in <module>
+    class Article(models.Model):
+    ...<2 lines>...
+        text = RichTextUploadingField()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/db/models/base.py", line 137, in __new__
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Model class totaltechglobalapp.models.Article doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/apps.py", line 27, in ready
+    self.module.autodiscover()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/__init__.py", line 56, in autodiscover
+    autodiscover_modules("admin", register_to=site)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 58, in autodiscover_modules
+    import_module("%s.%s" % (app_config.name, module_to_search))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python313/lib64/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/test.guerillassltdbd.com/guerillassltdbd/admin.py", line 147, in <module>
+    admin.site.register(Gallery, GallryAdmin)
+                        ^^^^^^^
+NameError: name 'Gallery' is not defined
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1212835] Child process with pid: 1212853 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1212835] Child process with pid: 1213047 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1212835] Child process with pid: 1213092 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1212835] Child process with pid: 1226420 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/apps.py", line 27, in ready
+    self.module.autodiscover()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/__init__.py", line 56, in autodiscover
+    autodiscover_modules("admin", register_to=site)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 58, in autodiscover_modules
+    import_module("%s.%s" % (app_config.name, module_to_search))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python313/lib64/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/test.guerillassltdbd.com/guerillassltdbd/admin.py", line 147, in <module>
+    admin.site.register(Gallery, GallryAdmin)
+                        ^^^^^^^
+NameError: name 'Gallery' is not defined
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1230838] Child process with pid: 1230851 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/apps.py", line 27, in ready
+    self.module.autodiscover()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/contrib/admin/__init__.py", line 56, in autodiscover
+    autodiscover_modules("admin", register_to=site)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/utils/module_loading.py", line 58, in autodiscover_modules
+    import_module("%s.%s" % (app_config.name, module_to_search))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python313/lib64/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/test.guerillassltdbd.com/guerillassltdbd/admin.py", line 111, in <module>
+    admin.site.register(Gallery, GalleryAdmin)
+                                 ^^^^^^^^^^^^
+NameError: name 'GalleryAdmin' is not defined. Did you mean: 'BannerAdmin'?
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1343434] Child process with pid: 1343452 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1343434] Child process with pid: 1343541 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/guerilla/test.guerillassltdbd.com/passenger_wsgi.py", line 4, in <module>
+    from totaltechglobal.wsgi import application
+  File "/home/guerilla/test.guerillassltdbd.com/totaltechglobal/wsgi.py", line 16, in <module>
+    application = get_wsgi_application()
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+    django.setup(set_prefix=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/guerilla/virtualenv/test.guerillassltdbd.com/3.13/lib/python3.13/site-packages/django/apps/registry.py", line 83, in populate
+    raise RuntimeError("populate() isn't reentrant")
+RuntimeError: populate() isn't reentrant
+[UID:1412][1343434] Child process with pid: 1343624 was killed by signal: 15, core dumped: no
+Not Found: /static/css/bootstrap/bootstrap.min.css.map
+Not Found: /static/js/bootstrap.min.js.map
+Not Found: /_ignition/execute-solution
+Not Found: /_ignition/execute-solution
+Not Found: /auth
+Not Found: /static/assets/css/style.css
+Not Found: /static/assets/css/home.css
+Not Found: /static/assets/chairman.png
+Not Found: /static/assets/logo.png
+Not Found: /static/assets/gallery/Clining-time.jpeg
+Not Found: /static/assets/gallery/Brefing-time.jpeg
+Not Found: /static/assets/gallery/tranning-time.jpeg
+Not Found: /static/assets/gallery/gssl7.jpeg
+Not Found: /static/assets/gallery/Meeting-time.jpeg
+Not Found: /static/assets/logo.png
+Not Found: /static/assets/css/home.css
+Not Found: /static/assets/css/style.css
+Not Found: /static/assets/logo.png
+Not Found: /static/assets/chairman.png
+Not Found: /static/assets/gallery/Clining-time.jpeg
+Not Found: /static/assets/gallery/tranning-time.jpeg
+Not Found: /static/assets/gallery/gssl7.jpeg
+Not Found: /static/assets/gallery/Brefing-time.jpeg
+Not Found: /static/assets/gallery/Meeting-time.jpeg
+Not Found: /favicon.ico
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /static/admin/css/custom.css
+Not Found: /gallery
+Forbidden (Referer checking failed - no Referer.): /
+[UID:1412][2805324] packetLen < 0
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Not Found: /phpinfo.php
+Not Found: /info.php
+Not Found: /php.php
+Not Found: /i.php
+Not Found: /pi.php
+Not Found: /pinfo.php
+Not Found: /test.php
+Not Found: /phpinfo
+Not Found: /p.php
+Not Found: /debug.php
+Not Found: /test/phpinfo.php
+Not Found: /dev/phpinfo.php
+Not Found: /old/phpinfo.php
+Not Found: /tmp/phpinfo.php
+Not Found: /public/phpinfo.php
+Not Found: /info
+Not Found: /php-info.php
+Not Found: /phpversion.php
+Not Found: /_phpinfo.php
+Not Found: /old_phpinfo.php
+Not Found: /server-info.php
+Not Found: /server-status.php
+Not Found: /_profiler/phpinfo
+Not Found: /_environment
+Not Found: /webroot/index.php/_environment
+Not Found: /mail/phpinfo.php
+Not Found: /cpanel/phpinfo.php
+Not Found: /hosting/phpinfo.php
+Not Found: /smtp/phpinfo.php
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+[UID:1412][3586338] [UID:1412][3586337] packetLen < 0
+packetLen < 0
+Not Found: /auth
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Forbidden (Referer checking failed - no Referer.): /
+Not Found: /phpinfo.php
+Not Found: /info.php
+Not Found: /php.php
+Not Found: /i.php
+Not Found: /pi.php
+Not Found: /pinfo.php
+Not Found: /test.php
+Not Found: /phpinfo
+Not Found: /p.php
+Not Found: /debug.php
+Not Found: /test/phpinfo.php
+Not Found: /dev/phpinfo.php
+Not Found: /old/phpinfo.php
+Not Found: /tmp/phpinfo.php
+Not Found: /public/phpinfo.php
+Not Found: /info
+Not Found: /php-info.php
+Not Found: /phpversion.php
+Not Found: /_phpinfo.php
+Not Found: /old_phpinfo.php
+Not Found: /server-info.php
+Not Found: /server-status.php
+Not Found: /_profiler/phpinfo
+Not Found: /_environment
+Not Found: /webroot/index.php/_environment
+Not Found: /mail/phpinfo.php
+Not Found: /cpanel/phpinfo.php
+Not Found: /hosting/phpinfo.php
+Not Found: /smtp/phpinfo.php

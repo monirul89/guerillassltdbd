@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} ABOUT TTG {% endblock %}
+{% load static %}
+{% block content %}
+
+<!-- ABOUT TTG -->
+<section class="success-story-section about-ttg-section">
+    <div class="container">
+        <div class="success-content">
+            <div class="success-text">
+                <div class="success-image">
+                    <img class="desktop" src="{% static 'images/success-story-desktop.png' %}" alt="TTG">
+                    <img class="mobile" src="{% static 'images/success-story-mobile.png' %}" alt="TTG">
+                </div>
+                <div class="success-box">
+                    <div class="success-image-box"></div>
+                    <div class="success-text-box">
+                        <div class="success-about-text">
+                            <div class="about-text">
+                                <h3 class="sub-title">ABOUT TTG</h3>
+                                
+                                <p>We Total Tech Global (TTG) combine technology, talent, and strategy to transform businesses. We specialize in BPO, software & website development, IT staffing, skill training, and on-demand digital services. Trusted by startups and enterprises worldwide, we deliver scalable solutions that drive growth, improve customer experience, and future-proof operations.</p>
+                                
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">Our Mission</h3>
+                                <p>To empower organizations with reliable, cost-efficient digital solutions delivered by a skilled, dedicated team committed to operational excellence and measurable results.</p>
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">Our Vision</h3>
+                                <p>To be a global leader in technology-driven business services, where innovation drives performance and every client engagement fosters sustainable success.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

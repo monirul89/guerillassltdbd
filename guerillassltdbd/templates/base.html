@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+      content="Guerilla Security Service Limited — professional security solutions for corporate, industrial, commercial and residential clients in Bangladesh.">
+
+    <meta name="theme-color" content="#063b22">
+
+    <title>{% block title %}{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'assets/logo.png' %}" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="https://getbootstrap.com/docs/4.0/examples/checkout/form-validation.css">
+
+    <link rel="stylesheet" href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.12.0/css/lightbox.min.css" />
+
+    <link rel="stylesheet" href="https://lokeshdhakar.com/projects/lightbox2/vendor/lightbox2/css/lightbox.min.css">
+
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+
+  </head>
+
+
+
+  <body>
+
+
+
+    <div class="topbar">
+
+      <div class="container topbar-inner">
+
+        <span data-en="Government Registration No. RUSC-C-143727/18"
+          data-bn="সরকারি নিবন্ধন নং RUSC-C-143727/18"></span>
+
+        <div class="top-links">
+
+          <a href="tel:+8801872604111">01872-604111</a>
+
+          <a href="mailto:guerillassl@gmail.com">guerillassl@gmail.com</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <header class="header">
+
+      <div class="container nav-wrap">
+
+        <a class="brand" href="{% url 'home' %}" aria-label="Guerilla Security Service Limited">
+
+          <img src="{% static 'assets/logo.png' %}" alt="GSSL Logo">
+
+          <div>
+
+            <strong>GSSL</strong>
+
+            <span>GUERILLA SECURITY SERVICE LIMITED</span>
+
+          </div>
+
+        </a>
+
+        <button class="menu-btn" aria-label="Open menu">☰</button>
+        <nav class="nav">
+          <a href="{% url 'home' %}" data-en="Home" data-bn="হোম"></a>
+          <a href="{% url 'home' %}#about" data-en="About Us" data-bn="আমাদের সম্পর্কে"></a>
+          <a href="{% url 'home' %}#services" data-en="Services" data-bn="সেবাসমূহ"></a>
+          <a href="{% url 'home' %}#why-us" data-en="Why GSSL" data-bn="কেন GSSL"></a>
+          <a href="{% url 'home' %}#management" data-en="Management" data-bn="পরিচালনা"></a>
+
+          <a href="{% url 'home' %}#contact" data-en="Contact" data-bn="যোগাযোগ"></a>
+        </nav>
+        <div class="language-switch" aria-label="Language selector">
+          <button class="lang active" data-lang="en">EN</button>
+          <button class="lang" data-lang="bn">বাংলা</button>
+        </div>
+      </div>
+    </header>
+    <main>
+
+
+
+      {% block content %}
+
+
+
+      {% endblock %}
+
+
+
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand"><img src="{% static 'assets/logo.png' %}" alt="GSSL">
+            <div><strong>GUERILLA SECURITY SERVICE LIMITED</strong><small>GSSL</small></div>
+          </div>
+          <p data-en="The valuable assets are yours; The responsibility for security is ours."
+            data-bn="মূল্যবান সম্পদ আপনার; নিরাপত্তার দায়িত্ব আমাদের।"></p>
+        </div>
+
+        <div>
+
+          <h4 data-en="Quick Links" data-bn="দ্রুত লিংক"></h4>
+          <a href="#about" data-en="About Us" data-bn="আমাদের সম্পর্কে"></a>
+          <a href="#services" data-en="Services" data-bn="সেবাসমূহ"></a>
+          <a href="#why-us" data-en="Why GSSL" data-bn="কেন GSSL"></a>
+          <a href="#contact" data-en="Contact" data-bn="যোগাযোগ"></a>
+        </div>
+
+        <div>
+          <h4 data-en="Contact" data-bn="যোগাযোগ"></h4>
+          <a href="tel:+8801872604111">01872-604111</a>
+          <a href="mailto:guerillassl@gmail.com">guerillassl@gmail.com</a>
+          <span>Chashara, Narayanganj</span>
+        </div>
+        <div>
+          <img src="{% static 'assets/qr-code.png' %}" alt="QR" style="width: 120px;">
+        </div>
+
+      </div>
+
+      <div class="copyright">
+
+        <div class="container"><span>© 2026 Guerilla Security Service Limited. All rights
+            reserved.</span><span>RUSC-C-143727/18</span></div>
+
+      </div>
+
+
+
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"></script>
+
+    <script>window.jQuery || document.write('<script src="https://getbootstrap.com/docs/4.0/assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
+
+    <script src="https://getbootstrap.com/docs/4.0/assets/js/vendor/popper.min.js"></script>
+
+    <script src="https://getbootstrap.com/docs/4.0/dist/js/bootstrap.min.js"></script>
+
+    <script src="https://getbootstrap.com/docs/4.0/assets/js/vendor/holder.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.16.0/prism.min.js"></script>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.16.0/plugins/unescaped-markup/prism-unescaped-markup.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.12.0/js/lightbox-plus-jquery.min.js"></script>
+
+
+
+    <script type="text/javascript">
+
+      // Your JavaScript code here
+
+      const root = document.body;
+
+      let currentLang = localStorage.getItem("gsslLang") || "en";
+
+      const langButtons = document.querySelectorAll(".lang");
+
+      const menuBtn = document.querySelector(".menu-btn");
+
+      const navWrap = document.querySelector(".nav-wrap");
+
+
+
+      function applyLanguage(lang) {
+
+        currentLang = lang;
+
+        localStorage.setItem("gsslLang", lang);
+
+        root.classList.toggle("bn", lang === "bn");
+
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll("[data-en]").forEach(el => {
+
+          const value = el.getAttribute(`data-${lang}`);
+
+          if (value !== null) el.innerHTML = value;
+
+        });
+
+        document.querySelectorAll("[data-placeholder-en]").forEach(el => {
+
+          const value = el.getAttribute(`data-placeholder-${lang}`);
+
+          if (value !== null) el.placeholder = value;
+
+        });
+
+        langButtons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+        document.querySelectorAll("select option[data-en]").forEach(opt => {
+
+          opt.textContent = opt.getAttribute(`data-${lang}`) || opt.getAttribute("data-en");
+
+        });
+
+      }
+
+      langButtons.forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
+
+      menuBtn?.addEventListener("click", () => navWrap.classList.toggle("open"));
+
+      document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => navWrap.classList.remove("open")));
+
+      applyLanguage(currentLang);
+
+
+
+    </script>
+
+
+
+    {% block script-footer %} {% endblock %}
+
+  </body>
+
+
+
+</html>

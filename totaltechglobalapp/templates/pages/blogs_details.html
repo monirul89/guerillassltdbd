@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %} {{ blog.title }} {% endblock %}
+{% load static %}
+{% block content %}
+
+<section class="blogs-details">
+    <div class="container">
+        <div class="blogs details-content">
+            <div class="title">
+                <h2 class="ubuntu-medium">{{ blog.category.name }}</h2>
+            </div>
+            <div class="details-content-body">
+                <div class="content-details">
+                    <div class="details-image"><img src="{{ blog.image.url }}" alt="{{ blog.title }}"></div>
+                    <div class="details-text">
+                        <h4>{{ blog.title }}</h4>
+                        <p>{{ blog.description|safe }}</p>
+                        
+                    </div>
+                </div>
+                <div class="content-similar">
+                    <h4>Similar Articles</h4>
+                    <div class="similar-articles">
+                        {% for similar_blog in similar_blogs %}
+                        <div class="similar-item">
+                            <a href="{% url 'blog_detail' similar_blog.category.slug similar_blog.slug %}">
+                                <div class="similar-image"><img src="{{ similar_blog.image.url }}" alt="{{ similar_blog.title }}"></div>
+                                <h5>{{ similar_blog.title }}</h5>
+                                <p>{{ similar_blog.short_description|truncatewords:30 }}</p>
+                                <p><strong><span class="event"> {{ similar_blog.category.name }} </span> | <span class="date">{{ similar_blog.created_at|date:"M d, Y" }}</span></strong></p>
+                            </a>
+                        </div>
+                        {% endfor %}
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block scriptLink %}
+
+{% endblock %}

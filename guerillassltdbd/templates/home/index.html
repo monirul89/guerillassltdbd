@@ -1,0 +1,474 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block title %} Home | GSSL {% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+<link rel="stylesheet" href="{% static 'assets/css/home.css' %}" />
+<style>
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+
+<!--Slide-->
+<section id="home-slide" class="slide-hero">
+  <div class="swiper heroSlide">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide swiper-slide-hero">
+        <div id="home" class="hero">
+          <div class="hero-glow"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow" data-en="TRUST • DISCIPLINE • PROTECTION" data-bn="বিশ্বাস • শৃঙ্খলা • নিরাপত্তা">
+              </div>
+              <h1 data-en="Your valuable assets.<br><span>Our responsibility.</span>"
+                data-bn="আপনার মূল্যবান সম্পদ।<br><span>নিরাপত্তার দায়িত্ব আমাদের।</span>"></h1>
+              <p data-en="Professional security solutions built around trained personnel, disciplined operations and dependable client service."
+                data-bn="প্রশিক্ষিত জনবল, শৃঙ্খলাবদ্ধ পরিচালনা এবং নির্ভরযোগ্য সেবার সমন্বয়ে পেশাদার নিরাপত্তা সমাধান।">
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#contact" data-en="Request a Security Service"
+                  data-bn="নিরাপত্তা সেবা নিন"></a>
+                <a class="btn btn-ghost" href="#services" data-en="Explore Services" data-bn="সেবাসমূহ দেখুন"></a>
+              </div>
+              <div class="hero-trust">
+                <div><b>GSSL</b><span data-en="Security Service" data-bn="নিরাপত্তা সেবা"></span></div>
+                <div><b data-en="2018" data-bn="২০১৮"></b><span data-en="Registered" data-bn="নিবন্ধিত"></span></div>
+                <div><b>24/7</b><span data-en="Security Mindset" data-bn="নিরাপত্তা ভাবনা"></span></div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="shield-card">
+                <div class="shield-ring"></div>
+                <img src="{% static 'assets/logo.png' %}" alt="GSSL emblem" class="hero-logo">
+                <div class="shield-caption">
+                  <strong style="opacity: 0;">GSSL</strong>
+                  <span data-en="PROFESSIONAL SECURITY SOLUTIONS" data-bn="পেশাদার নিরাপত্তা সমাধান"></span>
+                </div>
+              </div>
+              <div class="floating-card card-one" style="opacity: 0;">
+                <span class="dot"></span>
+                <div><b data-en="Professional" data-bn="পেশাদার"></b><small data-en="Security Personnel"
+                    data-bn="নিরাপত্তা কর্মী"></small></div>
+              </div>
+              <div class="floating-card card-two" style="opacity: 0;">
+                <span class="icon">✓</span>
+                <div><b data-en="Reliable Service" data-bn="নির্ভরযোগ্য সেবা"></b><small
+                    data-en="Client-focused operations" data-bn="ক্লায়েন্ট-কেন্দ্রিক পরিচালনা"></small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/gallery/salute-formation.jpg' %}" alt="GSSL gallery">
+                </div>
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/gallery/self-defense.jpg' %}" alt="GSSL gallery">
+                </div>
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/gallery/training-formation.jpg' %}" alt="GSSL gallery">
+                </div>-->
+    </div>
+    <!--<div class="swiper-button-next next-btn"></div>
+            <div class="swiper-button-prev prev-btn"></div>
+            <div class="swiper-pagination"></div>-->
+  </div>
+</section>
+
+
+<!--Stats-->
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong>GSSL</strong><span data-en="Security Solutions" data-bn="নিরাপত্তা সমাধান"></span></div>
+    <div><strong>01</strong><span data-en="Professional Team" data-bn="পেশাদার টিম"></span></div>
+    <div><strong>01</strong><span data-en="Clear Responsibility" data-bn="স্পষ্ট দায়িত্ব"></span></div>
+    <div><strong>24/7</strong><span data-en="Security Commitment" data-bn="নিরাপত্তার অঙ্গীকার"></span></div>
+  </div>
+</section>
+
+<!--About-->
+<section id="about" class="section about">
+  <div class="container two-col">
+    <div>
+      <div class="section-kicker" data-en="ABOUT GSSL" data-bn="GSSL সম্পর্কে"></div>
+      <h2 data-en="Security is not just a service. <span>It is a responsibility.</span>"
+        data-bn="নিরাপত্তা শুধু একটি সেবা নয়। <span>এটি একটি দায়িত্ব।</span>"></h2>
+    </div>
+    <div class="about-copy">
+      <p data-en="Guerilla Security Service Limited (GSSL) is a security service organization based in Narayanganj, Bangladesh. We focus on dependable security support for businesses, properties and organizations through disciplined personnel and responsible operational management."
+        data-bn="গেরিলা সিকিউরিটি সার্ভিস লিমিটেড (GSSL) নারায়ণগঞ্জ, বাংলাদেশভিত্তিক একটি নিরাপত্তা সেবা প্রতিষ্ঠান। শৃঙ্খলাবদ্ধ জনবল ও দায়িত্বশীল পরিচালনার মাধ্যমে ব্যবসা প্রতিষ্ঠান, সম্পদ ও বিভিন্ন প্রতিষ্ঠানের জন্য নির্ভরযোগ্য নিরাপত্তা সহায়তা প্রদান আমাদের লক্ষ্য।">
+      </p>
+      <p data-en="Our service philosophy is simple: understand the client's security needs, deploy suitable personnel and maintain accountability throughout the assignment."
+        data-bn="আমাদের সেবাদর্শন সহজ: ক্লায়েন্টের নিরাপত্তার প্রয়োজন বুঝে উপযুক্ত জনবল নিয়োগ করা এবং পুরো দায়িত্বকালীন সময়ে জবাবদিহিতা বজায় রাখা।">
+      </p>
+
+      <a class="text-link" href="#contact" data-en="Talk to GSSL →" data-bn="GSSL-এর সাথে যোগাযোগ করুন →"></a>
+    </div>
+  </div>
+</section>
+
+<!--Services-->
+<section id="services" class="section dark-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker light" data-en="OUR SERVICES" data-bn="আমাদের সেবাসমূহ"></div>
+        <h2 data-en="Security solutions for <span>real-world needs.</span>"
+          data-bn="বাস্তব প্রয়োজনের জন্য <span>নিরাপত্তা সমাধান।</span>"></h2>
+
+      </div>
+      <p data-en="A flexible service portfolio designed to support corporate, commercial, industrial, residential and special security requirements."
+        data-bn="কর্পোরেট, বাণিজ্যিক, শিল্প, আবাসিক এবং বিশেষ নিরাপত্তা প্রয়োজনের জন্য নমনীয় সেবা কাঠামো।"></p>
+
+    </div>
+    <div class="service-grid">
+      <article class="service-card"><span>01</span>
+        <h3 data-en="Corporate Security" data-bn="কর্পোরেট নিরাপত্তা"></h3>
+        <p data-en="Professional guarding and access-focused security support for offices and corporate facilities."
+          data-bn="অফিস ও কর্পোরেট স্থাপনার জন্য পেশাদার গার্ডিং ও প্রবেশ নিয়ন্ত্রণভিত্তিক নিরাপত্তা সহায়তা।"></p>
+      </article>
+
+      <article class="service-card"><span>02</span>
+        <h3 data-en="Industrial Security" data-bn="শিল্প নিরাপত্তা"></h3>
+        <p data-en="Security support for factories, industrial premises, warehouses and operational sites."
+          data-bn="কারখানা, শিল্প প্রতিষ্ঠান, গুদাম ও অপারেশনাল সাইটের জন্য নিরাপত্তা সহায়তা।"></p>
+      </article>
+
+      <article class="service-card"><span>03</span>
+        <h3 data-en="Commercial Security" data-bn="বাণিজ্যিক নিরাপত্তা"></h3>
+        <p data-en="Reliable protection for commercial properties, business premises and customer-facing locations."
+          data-bn="বাণিজ্যিক সম্পত্তি, ব্যবসা প্রতিষ্ঠান ও গ্রাহকসেবা কেন্দ্রের নির্ভরযোগ্য নিরাপত্তা।"></p>
+      </article>
+
+      <article class="service-card"><span>04</span>
+        <h3 data-en="Property Protection" data-bn="সম্পদ ও সম্পত্তি সুরক্ষা"></h3>
+        <p data-en="Dedicated personnel for safeguarding valuable assets, premises and controlled areas."
+          data-bn="মূল্যবান সম্পদ, স্থাপনা ও নিয়ন্ত্রিত এলাকার নিরাপত্তার জন্য দায়িত্বশীল জনবল।"></p>
+      </article>
+
+      <article class="service-card"><span>05</span>
+        <h3 data-en="Residential Security" data-bn="আবাসিক নিরাপত্তা"></h3>
+        <p data-en="Security support for residences, compounds and residential communities."
+          data-bn="বাসাবাড়ি, কমপাউন্ড ও আবাসিক এলাকার জন্য নিরাপত্তা সহায়তা।"></p>
+      </article>
+
+      <article class="service-card"><span>06</span>
+        <h3 data-en="Event & Special Security" data-bn="ইভেন্ট ও বিশেষ নিরাপত্তা"></h3>
+        <p data-en="Organized security support for events and assignments requiring additional control and supervision."
+          data-bn="ইভেন্ট ও অতিরিক্ত নিয়ন্ত্রণ/তদারকি প্রয়োজন এমন বিশেষ দায়িত্বের জন্য সংগঠিত নিরাপত্তা সহায়তা।"></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!--Why-us-->
+<section id="why-us" class="section why">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker" data-en="WHY GSSL" data-bn="কেন GSSL"></div>
+        <h2 data-en="Built on <span>discipline and accountability.</span>"
+          data-bn="<span>শৃঙ্খলা ও জবাবদিহিতার</span> ওপর প্রতিষ্ঠিত।"></h2>
+
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><b>01</b>
+        <h3 data-en="Professional Personnel" data-bn="পেশাদার জনবল"></h3>
+        <p data-en="A disciplined approach to deployment, conduct and duty performance."
+          data-bn="নিয়োগ, আচরণ ও দায়িত্ব পালনে শৃঙ্খলাবদ্ধ পদ্ধতি।"></p>
+      </div>
+
+      <div class="feature"><b>02</b>
+        <h3 data-en="Responsible Operations" data-bn="দায়িত্বশীল পরিচালনা"></h3>
+        <p data-en="Clear responsibility and operational oversight for assigned security duties."
+          data-bn="নির্ধারিত নিরাপত্তা দায়িত্বে স্পষ্ট দায়িত্ববোধ ও পরিচালনাগত তদারকি।"></p>
+      </div>
+
+      <div class="feature"><b>03</b>
+        <h3 data-en="Client Focus" data-bn="ক্লায়েন্ট-কেন্দ্রিক সেবা"></h3>
+        <p data-en="Security planning shaped around the client's site, assets and requirements."
+          data-bn="ক্লায়েন্টের স্থান, সম্পদ ও প্রয়োজনকে কেন্দ্র করে নিরাপত্তা পরিকল্পনা।"></p>
+      </div>
+
+      <div class="feature"><b>04</b>
+        <h3 data-en="Service Commitment" data-bn="সেবার অঙ্গীকার"></h3>
+        <p data-en="We aim to build long-term relationships through dependable service."
+          data-bn="নির্ভরযোগ্য সেবার মাধ্যমে দীর্ঘমেয়াদি সম্পর্ক গড়ে তোলাই আমাদের লক্ষ্য।"></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--Management-->
+<section id="management" class="section management">
+  <div class="container management-box">
+    <div class="management-mark chairman">
+      <img src="{% static 'assets/chairman.png' %}" alt="LEADERSHIP">
+    </div>
+    <div>
+      <div class="section-kicker light" data-en="LEADERSHIP" data-bn="নেতৃত্ব"></div>
+      <h2 data-en="Mr. Mahfuzur Rahman" data-bn="জনাব মাহফুজুর রহমান">Mr. Mahfuzur Rahman</h2>
+      <div class="role" data-en="Chairman of GSSL" data-bn="চেয়ারম্যান অফ জি এস এস এল"></div>
+      <p data-en="Providing leadership and strategic direction for Guerilla Security Service Limited, with a focus on responsible security service and client confidence."
+        data-bn="দায়িত্বশীল নিরাপত্তা সেবা ও ক্লায়েন্টের আস্থাকে গুরুত্ব দিয়ে গেরিলা সিকিউরিটি সার্ভিস লিমিটেডের নেতৃত্ব ও কৌশলগত দিকনির্দেশনা প্রদান।">
+      </p>
+
+    </div>
+  </div>
+</section>
+
+
+<!--Gallery-->
+<section id="gallery" class="gallery-section section" aria-label="Photo Gallery">
+  <div class="gallery-container">
+    <div class="gallery-header">
+      <div>
+        <h2 data-en="Our Gallery &lt;/span&gt;" data-bn="গ্যালারি">Our <span> Gallery </span></h2>
+        <p data-en="Explore our projects, events, and memorable moments. &lt;/span&gt;" class="gallery-subtitle"
+          data-bn="কাজের ফাঁকে স্মরণীয় কিছু মুহূর্ত"></p>
+      </div>
+      <a href="#" class="gallery-cta-btn" data-bn="পুরো গ্যালারি দেখুন  &rarr;"
+        data-en="View All Gallery &rarr;"></a>
+    </div>
+
+    <div class="gallery-grid">
+      <a href="{% static 'assets/gallery/Clining-time.jpeg' %}" data-lightbox="home-gallery"
+        data-title="Project Showcase" class="gallery-item gallery-item-featured">
+        <img src="{% static 'assets/gallery/Clining-time.jpeg' %}" alt="Clining Time" loading="lazy">
+        <span class="gallery-caption">Clining Time</span>
+      </a>
+
+      <a href="{% static 'assets/gallery/Brefing-time.jpeg' %}" data-lightbox="home-gallery" data-title="Team Workshop"
+        class="gallery-item">
+        <img src="{% static 'assets/gallery/Brefing-time.jpeg' %}" alt="Brefing Time" loading="lazy">
+        <span class="gallery-caption">Brefing Time</span>
+      </a>
+
+      <a href="{% static 'assets/gallery/gssl7.jpeg' %}" data-lightbox="home-gallery" data-title="Client Event"
+        class="gallery-item">
+        <img src="{% static 'assets/gallery/gssl7.jpeg' %}" alt="Tranning Time" loading="lazy">
+        <span class="gallery-caption">Tranning Time</span>
+      </a>
+
+      <a href="{% static 'assets/gallery/tranning-time.jpeg' %}" data-lightbox="home-gallery" data-title="Tranning Time"
+        class="gallery-item">
+        <img src="{% static 'assets/gallery/tranning-time.jpeg' %}" alt="Tranning Time" loading="lazy">
+        <span class="gallery-caption">Tranning Time</span>
+      </a>
+
+      <a href="{% static 'assets/gallery/Meeting-time.jpeg' %}" data-lightbox="home-gallery"
+        data-title="Community Meetup" class="gallery-item">
+        <img src="{% static 'assets/gallery/Meeting-time.jpeg' %}" alt="Meeting time" loading="lazy">
+        <span class="gallery-caption">Meeting time</span>
+      </a>
+    </div>
+    <div class="hide-box" style="display: none;">
+      <a href="{% static 'assets/gallery/Cliner.jpeg' %}" data-lightbox="home-gallery" data-title="Community Meetup"
+        class="gallery-item">
+        <img src="{% static 'assets/gallery/Cliner.jpeg' %}" alt="Cliner" loading="lazy">
+        <span class="gallery-caption">Cliner</span>
+      </a>
+      <a href="{% static 'assets/gallery/get-checker.jpeg' %}" data-lightbox="home-gallery"
+        data-title="Community Meetup" class="gallery-item">
+        <img src="{% static 'assets/gallery/get-checker.jpeg' %}" alt="Cliner" loading="lazy">
+        <span class="gallery-caption">Get Checker</span>
+      </a>
+      <a href="{% static 'assets/gallery/gssl.jpeg' %}" data-lightbox="home-gallery" data-title="Community Meetup"
+        class="gallery-item">
+        <img src="{% static 'assets/gallery/gssl.jpeg' %}" alt="Tranning Time" loading="lazy">
+        <span class="gallery-caption">Tranning Time</span>
+      </a>
+    </div>
+    <div class="gallery-mobile-footer">
+      <a href="/gallery" class="gallery-cta-btn">View All Gallery &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!--Reviews-->
+<section id="reviews" class="reviews-section dark-section" aria-label="Customer Reviews">
+  <div class="reviews-container">
+    <div class="reviews-header">
+      <h2 data-bn="আমাদের গ্রাহকরা যা বলেন" data-en="What Our Customers Say"></h2>
+      <p data-bn="১,২০০টিরও বেশি যাচাইকৃত পর্যালোচনার ভিত্তিতে ৪.৯ / ৫ রেটিং প্রাপ্ত"
+        data-en="Rated 4.9 / 5 based on 1,200+ verified reviews" class="reviews-summary section-kicker light"></p>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote" data-en="Really impressed with the quality and service. The entire experience was smooth, and
+        the team was very professional.
+        Highly recommended!" data-bn="গুণমান এবং পরিষেবা দেখে সত্যিই মুগ্ধ। পুরো অভিজ্ঞতাটি ছিল অত্যন্ত সুষ্ঠু, এবং তাদের দলটি ছিল খুবই পেশাদার।
+        অত্যন্ত সুপারিশ করছি!"></p>
+        <div class="review-author">
+          <div class="author-avatar" aria-hidden="true">SA</div>
+          <div>
+            <div class="author-name" data-en="— Sarah Ahmed" data-bn="— সারা আহমেদ"></div>
+            <div class="author-role" data-en="Operations Lead" data-bn="অপারেশনস লিড"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote"
+          data-en="Great experience from start to finish! The service exceeded my expectations, and I'm very happy with the overall quality."
+          data-bn="শুরু থেকে শেষ পর্যন্ত দারুণ অভিজ্ঞতা! পরিষেবাটি আমার প্রত্যাশাকেও ছাড়িয়ে গেছে, এবং সামগ্রিক গুণমান নিয়ে আমি অত্যন্ত সন্তুষ্ট।">
+        </p>
+        <div class="review-author">
+          <div class="author-avatar" aria-hidden="true">DK</div>
+          <div>
+            <div class="author-name" data-en="— Nusrat Jahan" data-bn="— নুসরাত জাহান"></div>
+            <div class="author-role" data-en="Founder, Kowalski Studio" data-bn="প্রতিষ্ঠাতা, কোয়ালস্কি স্টুডিও"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-quote"
+          data-en="Excellent quality, friendly support, and timely delivery. They truly care about customer satisfaction. I'll definitely come back again!"
+          data-bn="
+          চমৎকার গুণমান, বন্ধুত্বপূর্ণ সহায়তা এবং সময়মতো ডেলিভারি। তারা সত্যিই গ্রাহক সন্তুষ্টির বিষয়ে আন্তরিক। আমি অবশ্যই আবার আসব!">
+        </p>
+        <div class="review-author">
+          <div class="author-avatar" aria-hidden="true">MT</div>
+          <div>
+            <div class="author-name" data-bn="— তানভীর হাসান" data-en="— Tanvir Hasan"></div>
+            <div class="author-role" data-en="Product Manager" data-bn="প্রোডাক্ট ম্যানেজার"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!--Contact-->
+<section id="contact" class="section contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="section-kicker" data-en="CONTACT GSSL" data-bn="GSSL-এর সাথে যোগাযোগ"></div>
+      <h2 data-en="Let’s discuss your <span>security requirements.</span>"
+        data-bn="আপনার <span>নিরাপত্তার প্রয়োজন</span> নিয়ে আলোচনা করি।"></h2>
+
+      <p data-en="Contact our office to discuss a security assignment, deployment requirement or service inquiry."
+        data-bn="নিরাপত্তা দায়িত্ব, জনবল নিয়োগ বা সেবা সংক্রান্ত বিষয়ে আমাদের অফিসে যোগাযোগ করুন।"></p>
+      <div class="contact-list">
+        {% if contact %}
+        <a href="tel:{{ contact.phone_link }}"><b>Phone</b><span>{{ contact.phone_display }}</span></a>
+        <a href="mailto:{{ contact.email }}"><b>Email</b><span>{{ contact.email }}</span></a>
+        <div><b>Office</b><span>{{ contact.office_address }}</span></div>
+        <a href="{{ contact.website_url }}" target="_blank"
+          rel="noopener noreferrer"><b>Web</b><span>{{ contact.website_display }}</span></a>
+
+        {% endif %}
+      </div>
+    </div>
+    <form class="contact-form" action="{% url 'mail_send_b' %}" method="post">
+      {% csrf_token %}
+      {% if messages %}
+      <div class="form-messages" role="status" aria-live="polite">
+        {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      <label>
+        <span data-en="Your Name" data-bn="আপনার নাম"></span>
+        <input type="text" name="name" maxlength="100" placeholder="Your name" data-placeholder-en="Your name"
+          data-placeholder-bn="আপনার নাম" required>
+
+      </label>
+      <label>
+        <span data-en="Phone Number" data-bn="ফোন নম্বর"></span>
+        <input type="tel" name="phone" maxlength="30" placeholder="Phone number" data-placeholder-en="Phone number"
+          data-placeholder-bn="ফোন নম্বর" required>
+
+      </label>
+      <label>
+        <span data-en="Email Address" data-bn="ইমেইল ঠিকানা"></span>
+        <input type="email" name="email" maxlength="100" placeholder="Email address" data-placeholder-en="Email address"
+          data-placeholder-bn="ইমেইল ঠিকানা" required>
+
+      </label>
+      <label>
+        <span data-en="Service Required" data-bn="প্রয়োজনীয় সেবা"></span>
+        <select name="service" required>
+          <option value="" data-en="Select a service" data-bn="সেবা নির্বাচন করুন"></option>
+          <option value="corporate" data-en="Corporate Security" data-bn="কর্পোরেট নিরাপত্তা"></option>
+          <option value="industrial" data-en="Industrial Security" data-bn="শিল্প নিরাপত্তা"></option>
+          <option value="commercial" data-en="Commercial Security" data-bn="বাণিজ্যিক নিরাপত্তা"></option>
+          <option value="residential" data-en="Residential Security" data-bn="আবাসিক নিরাপত্তা"></option>
+          <option value="event" data-en="Event & Special Security" data-bn="ইভেন্ট ও বিশেষ নিরাপত্তা"></option>
+        </select>
+      </label>
+      <label>
+        <span data-en="Message" data-bn="বার্তা"></span>
+        <textarea name="message" rows="5" maxlength="2000" placeholder="Tell us about your requirement"
+          data-placeholder-en="Tell us about your requirement" data-placeholder-bn="আপনার প্রয়োজন সম্পর্কে লিখুন"
+          required></textarea>
+
+      </label>
+
+      <button type="submit" class="btn btn-primary full" data-en="Send Inquiry" data-bn="অনুসন্ধান পাঠান"></button>
+      <small data-en="Your inquiry will be sent to our team by email."
+        data-bn="আপনার অনুসন্ধানটি ইমেইলের মাধ্যমে আমাদের টিমের কাছে পাঠানো হবে।"></small>
+
+    </form>
+  </div>
+</section>
+
+
+
+{% endblock %}
+
+{% block script-footer %}
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.heroSlide', {
+    spaceBetween: 30,
+    centeredSlides: true,
+    /*autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },*/
+    loop: true,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+  });
+</script>
+{% endblock %}

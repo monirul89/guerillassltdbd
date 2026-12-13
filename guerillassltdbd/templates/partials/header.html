@@ -1,0 +1,27 @@
+{% load static %}
+<header class="header-section">
+    <div class="container header-container">
+        <div class="header">
+            <div class="header-nav">
+                <div class="header-box">
+                    <div class="logo">
+                        <a href="/" target="_self"><img src="{% static 'images/logo/ttg-logo.png' %}" alt="Logo"></a>
+                    </div>
+                    <div class="mobile-menu">
+                        <img src="{% static 'icons/mobile-menu.png' %}" alt="Logo">
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <ul>
+                        <li><a data-id="home" id="home-page" href="/">Home</a></li>
+                        <li><a data-id="services" href="/services">Services</a></li>
+                        <li><a data-id="pricing" href="/pricing">Pricing</a></li>
+                        <li><a data-id="about" href="/about">About Us</a></li>
+                        <li><a data-id="blogs" href="/blogs">Blogs</a></li>
+                        <li><a data-id="contact" href="/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
