@@ -13,15 +13,17 @@ from django.core.exceptions import ValidationError
 import json
 from django.db import models
 
+
 class Article(models.Model):
     title = models.CharField('Title', max_length=200)
     # text = CKEditor5Field('Text', config_name='extends')
     text = RichTextUploadingField()
 
-#Service Model
+
+# Service Model
 class Service(models.Model):
     title = models.CharField(max_length=200)
-    short_description = models.CharField(max_length=300,blank=True, null=True)
+    short_description = models.CharField(max_length=300, blank=True, null=True)
     # description = RichTextField()  # CKEditor field for rich text input
     # description = CKEditor5Field('Content', config_name='default')
     description = RichTextUploadingField()
@@ -64,7 +66,7 @@ class ContactUs(models.Model):
     phone = models.CharField(max_length=15, blank=True, null=True)
     message = models.TextField()
     created_at = models.DateTimeField(default=timezone.now)
-    service = models.ForeignKey(Service, on_delete=models.CASCADE,null=True, blank=True) # Link to User model
+    service = models.ForeignKey(Service, on_delete=models.CASCADE, null=True, blank=True)  # Link to User model
 
     def clean(self):
         # Validate phone number format (optional pattern)
@@ -74,7 +76,8 @@ class ContactUs(models.Model):
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.email})"
 
-#Newsltter subsciption
+
+# Newsltter subsciption
 class NewsletterSubscription(models.Model):
     email = models.EmailField(unique=True)
     subscribed_at = models.DateTimeField(auto_now_add=True)
@@ -83,6 +86,7 @@ class NewsletterSubscription(models.Model):
 
     def __str__(self):
         return self.email
+
 
 class BlogCategory(models.Model):
     name = models.CharField(max_length=200)
@@ -101,12 +105,11 @@ class BlogCategory(models.Model):
         super().save(*args, **kwargs)
 
 
-
-#Blog Model
+# Blog Model
 class Blog(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True) 
-    short_description = models.CharField(max_length=300,blank=True, null=True)
+    short_description = models.CharField(max_length=300, blank=True, null=True)
     # description = RichTextField()  # CKEditor field for rich text input
     # description = CKEditor5Field('Content', config_name='default')
     description = RichTextUploadingField()
@@ -143,7 +146,8 @@ class Blog(models.Model):
     class Meta:
         ordering = ['-created_at']  
 
-#Client testimonials
+
+# Client testimonials
 class ClientTestimonial(models.Model):
     name = models.CharField(max_length=200)  # Field for the client's name
     message = models.TextField()  # Field for the client's message
@@ -157,7 +161,8 @@ class ClientTestimonial(models.Model):
     class Meta:
         ordering = ['-rating']  # Optional: order testimonials by rating
 
-#Price Plan
+
+# Price Plan
 class PricePlan(models.Model):
     title = models.CharField(max_length=200)
     short_description = models.CharField(max_length=300, blank=True, null=True)
@@ -180,7 +185,7 @@ class PricePlan(models.Model):
         ordering = ['-created_at']
         
 
-#Global SEO
+# Global SEO
 class SEO(models.Model):
     page_slug = models.SlugField(unique=True)  # e.g., 'home', 'about', 'services'
     meta_title = models.CharField(max_length=70, blank=True, null=True)
@@ -202,15 +207,18 @@ class SEO(models.Model):
             except ValueError:
                 raise ValidationError({'json_ld': 'Invalid JSON format'})    
 
-#Banner
+
+# Banner
 ALLOWED_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp']
 ALLOWED_VIDEO_EXTENSIONS = ['.mp4']
+
 
 def validate_banner_file(file):
     ext = os.path.splitext(file.name)[1].lower()
     
     if ext not in ALLOWED_IMAGE_EXTENSIONS + ALLOWED_VIDEO_EXTENSIONS:
         raise ValidationError('Unsupported file extension.')
+
 
 class Banner(models.Model):
     title = models.CharField(max_length=100, blank=True)
@@ -226,14 +234,14 @@ class Banner(models.Model):
 
         return 'image'
 
-
     def __str__(self):
         return self.title or "Banner"
 
+
 class Gallery(models.Model):
     title = models.CharField(max_length=100, blank=True)
-    desktop_file = models.FileField(upload_to='banners/', validators=[validate_banner_file])
-    mobile_file = models.FileField(upload_to='banners/', validators=[validate_banner_file])
+    desktop_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
+    mobile_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -246,9 +254,13 @@ class Gallery(models.Model):
 
     def __str__(self):
         return self.title or "Gallery"
+
+    @property
+    def status(self):
+        return "active" if self.is_active else "inactive"
     
 
-#Booking Slot
+# Booking Slot
 class Consultation(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()
@@ -259,7 +271,8 @@ class Consultation(models.Model):
     def __str__(self):
         return f"{self.name} ({self.email})"    
 
-#Major Clients
+# Major Clients
+
 
 class MajorClient(models.Model):
     name = models.CharField(max_length=200)
