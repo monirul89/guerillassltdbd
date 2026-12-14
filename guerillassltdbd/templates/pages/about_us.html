@@ -1,6 +1,32 @@
 {% extends "base.html" %}
 {% block title %} ABOUT TTG {% endblock %}
 {% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+<style>
+.swiper {
+    width: 100%;
+    height: 100%;
+    }
+
+    .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+{% endblock %}
+
 {% block content %}
 
 <!-- ABOUT TTG -->
@@ -9,27 +35,204 @@
         <div class="success-content">
             <div class="success-text">
                 <div class="success-image">
-                    <img class="desktop" src="{% static 'images/success-story-desktop.png' %}" alt="TTG">
-                    <img class="mobile" src="{% static 'images/success-story-mobile.png' %}" alt="TTG">
+                    <img class="desktop" src="https://dev.guerillassltdbd.com/media/gallery/front-end.jpeg' %}" alt="TTG">
+                    <img class="mobile" src="https://dev.guerillassltdbd.com/media/gallery/front-end.jpeg" alt="TTG">
                 </div>
                 <div class="success-box">
                     <div class="success-image-box"></div>
                     <div class="success-text-box">
                         <div class="success-about-text">
                             <div class="about-text">
-                                <h3 class="sub-title">ABOUT TTG</h3>
-                                
-                                <p>We Total Tech Global (TTG) combine technology, talent, and strategy to transform businesses. We specialize in BPO, software & website development, IT staffing, skill training, and on-demand digital services. Trusted by startups and enterprises worldwide, we deliver scalable solutions that drive growth, improve customer experience, and future-proof operations.</p>
-                                
+                                <h2 class="sub-title">COMPANY PROFILE</h2>
                             </div>
                             <div class="about-text">
-                                <h3 class="sub-title">Our Mission</h3>
-                                <p>To empower organizations with reliable, cost-efficient digital solutions delivered by a skilled, dedicated team committed to operational excellence and measurable results.</p>
+                                <h3 class="sub-title">INTRODUCTION</h3>
+                                <p><span class="highlight">1. Guerilla Security Service Ltd</span>. is a security, planning, Management and service company enjoying the confidence of our clientele. Retired officers of the Bangladesh Army having adequate training on security and related matters, both from home and abroad, among others manage the service of the company. Our experience include VVIP security Protection planning of key point Installation (KPI), Aviation security, Planning and securing big industrial projects from its inception till operation and providing security and other essential service to expatriate/local companies, Offices, Factories, and Residential Complexes and other installations.</p>                                
                             </div>
                             <div class="about-text">
-                                <h3 class="sub-title">Our Vision</h3>
-                                <p>To be a global leader in technology-driven business services, where innovation drives performance and every client engagement fosters sustainable success.</p>
+                                <h3 class="sub-title">POLICY:</h3>
+                                <p><span class="highlight">2.The company policy</span>
+                                    is to provide concentrated and quality service without over starching our supervisory system. By this we ensure strict round the clock supervision to maintain the high standard of performance set by us.
+                                    THE COMPANY</p>                                
                             </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">POLICY:</h3>
+                                <p><span class="highlight">2.The company policy</span>
+                                    is to provide concentrated and quality service without over starching our supervisory system. By this we ensure strict round the clock supervision to maintain the high standard of performance set by us.</p>
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">THE COMPANY</h3>
+                                <p><span class="highlight">3. Guerilla Security Service Ltd.</span>
+                                    Was set up as Proprietorship Company under the management of present Managing Director in 2013. With gradual increase in business, the office was shift to the present address being centrally located for the convenience of command of control. The company was later registered in 2013. Bangladesh as a private Limited Company under the same management. GUERILLA FORCE and the NAME have also received the Trademark Registration from concerned register of the Government. performance set by us.</p>                            
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">OPERATION:</h3>
+                                <p>4.Operationally we have divided the 24 hours period into three shift of 08 hours each. There is a Shift Supervisor for each shift for each Zone who reports to their respective zone in charge for, and all operational matters. The Mobile Inspectors in each zone (one each for each Shift) visit each post minimum twice during the day and at least four' times during the night shift for better performance. This arrangement Is however changed time to time depending on the requirement of the individual customer who has a different work schedule. Besides, there are Post Supervisor who arc responsible to supervise a specific post as per the agreement with the client determined by the nature and requirement of the premise anal the deployment of security guards.
+                                </p>                                
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">TRAINING FACILITY:</h3>
+                                <p> 6. The company has a training facility set up in 78 New Chashra, Jamtola, Fatullah, Narayanganj. where both physical training and practical class on security are conducted by a team of instructor formed by ex defense personnel. Academic and practical classes on security duties are taken and tested after the training period Retired and experienced JCO/NCOs from the Army and Orientation Supervisor who have extensive experience on job from the nucleus of the training team under the training Coordination officer who is a retired officer of the Bangladesh Army. All the serving security personnel of the company have to undertake an annual rectification/reorientation training. Besides the management of the company dose a monthly briefing on the security duties and standard to all personnel.
+                                </p>                                
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">EQUIPMENT OF SECURITY:</h3>
+                                <h3>7. On Duty Person</h3>   
+                                <ul>
+                                    <li>a. Baton</li>
+                                    <li>b. Whistle</li>
+                                    <li>c. Torch Light</li>
+                                    <li>d. Umbrella</li>
+                                </ul>                       
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">ON SECURITY DUTY</h3>
+                                <ul>
+                                    <li>a. Watchman clock, where necessary</li>
+                                    <li>b. Metal Detectors, CCTV s, Sensor, And Alarms, if necessary</li>
+                                    <li>c. Cameras and Binocular</li>
+                                </ul>                       
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">ON SECURITY DUTY</h3>
+                                <ul>
+                                    <li>a. Watchman clock, where necessary</li>
+                                    <li>b. Metal Detectors, CCTV s, Sensor, And Alarms, if necessary</li>
+                                    <li>c. Cameras and Binocular</li>
+                                </ul>                       
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">LEGAL SECTION:</h3>
+                                <p> 8. The company has a legal section under a qualified legal practitioner as a legal Advisor to deal with all matters relating to management of the company and its personnel as per existing laws of the country.</p>                      
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">MAINTENANCE PERSONNEL:</h3>
+                                <p>9. All maintenance personnel are selected only with past experience and after selection they are tested for their working knowledge and are also made aware of their security responsibilities. All recruited personnel's antecedents are double verified i.e, by the Police and the local Chairman.</p>                      
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">MANAGEMENT TEAM OF THE COMPANY</h3>
+                                <h3 class="sub-title">10. We have a professional Management Team:</h3>
+                                <ul>
+                                    <li>a. Chairman: A. K. M. Mahfuzur Rahman </li>
+                                    <li>b. Managing Director: M. Hasnain Musfique</li>
+                                    <li>C. Director: Mrs. Helena Akter  </li>
+
+                                </ul>
+                                                    
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">PRESENT CLIENT LIST OF Guerilla Security Service Ltd.</h3>
+                                <h3 class="sub-title">S. L	Name of Clients</h3>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">SL</th>
+                                            <th scope="col">Name of Clients</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>M/S Eusan Knit Composite Limited., Sonargaon, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Pubali Salt Industries, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Madaripur Spinning Mills Ltd., Dist. Madaripur</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Bangla Food & Beverage Ltd., Sonargaon, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>BKMEA, Chashara, Balurmath, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>BKMEA, Chashara, Balurmath, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Narayanganj Chamber of Commerce, Chandmari, Fatullah, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>Salim Osman M.P(s) House, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>Shah Paran Mills Ltd., Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>Sonargaon Re-cycling Industries Ltd., Sonargaon, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>Ratna Enterprise, Tanbazar, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11</td>
+                                            <td>M.R. Group, Panchaboti, Fatullah, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>Santosha Hotel & Resort Ltd., West Kandargaon, Sonargaon, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>13</td>
+                                            <td>Neyamot Sukria Island Resort</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14</td>
+                                            <td>Knit Fair Limited, Wapderpoul, Enayetnagar, Lakibar, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15</td>
+                                            <td>Sarwar Jute Mills Ltd., Bandar, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>16</td>
+                                            <td>Santona Market, Chashara, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>17</td>
+                                            <td>K.N. Knit Fashion, Police Line, Fatullah, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>18</td>
+                                            <td>Doctors Health Care, Sonargaon, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>19</td>
+                                            <td>Bisal Flat, Isdair, Fatullah, Narayanganj</td>
+                                        </tr>
+                                        <tr>
+                                            <td>20</td>
+                                            <td>Star View Housing Limited, Narayanganj</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">Recruitment Procedure, policy and General Background of Employees:</h3>
+                                <p>12. Recruitment is made through media notification, local circulation and mobile recruiting team dispatched from the office from to time to various districts and recruiting is done with the help and coordination of the district authorities. Recruiting is also done from some of the local recruiting and training centers for security guards, persons who are trained in the job, with minimum height 5'-3", minimum class VIII pass (reading and writing tests both in Bengali and English), Between 20 to 40 years of age and medically fit gets the priority to qualify for training and finally qualify for the job once they have achieved a certain standard after receiving training at our training center in Narayanganj.</p>
+
+                                <p>13. Recruitment is carried out every fortnightly on regular basis and emergency recruitment is also done as when required. Once recruited, we obtain their antecedents verified from two sources one from their police station and the other from the Chairman of their local union Council. After selection, orientation training is give for General Duties and Specific post duties to qualified person while other go through a six week training program to attain the standard.</p>              
+                            </div>
+                            <div class="about-text">
+                                <h3 class="sub-title">SELECTION PRIORITIES ARE AS FOLLOWS:</h3>
+                                <ul>
+                                    <li>a. Retired service personnel</li>
+                                    <li>b. Trained Ansars</li>
+                                    <li>c. Trained Security personnel (Minimum 1 Year experience)</li>
+                                </ul>
+                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -37,5 +240,71 @@
         </div>
     </div>
 </section>
+<section class="testimonial-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Our Clients Say</h2>
+        </div>
 
+        <div class="row">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="{% static 'assets/city-Corporation.jpg' %}" alt="City Corporation">
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <img src="{% static 'assets/Tax-Register.jpg' %}" alt="GSSL emblem">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'assets/TIN.jpg' %}" alt="GSSL TIN">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{% static 'assets/Trade-License-Cover.jpg' %}" alt="Trade License Cover">
+                    </div>
+
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block script-footer %}
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+<!-- Initialize Swiper -->
+<script>
+  var swiper = new Swiper('.mySwiper', {
+    slidesPerView: 1,
+    spaceBetween: 10,
+    centeredSlides: true,
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+
+    },
+    loop: true,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+      },
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 40,
+      },
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 40,
+      },
+    },
+  });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ec9a6c21600d4161aa74e6a2c77efad2","r":1,"spa":2}' crossorigin="anonymous"></script>
 {% endblock %}

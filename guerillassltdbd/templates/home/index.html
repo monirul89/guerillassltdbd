@@ -114,13 +114,15 @@
         data-bn="নিরাপত্তা শুধু একটি সেবা নয়। <span>এটি একটি দায়িত্ব।</span>"></h2>
     </div>
     <div class="about-copy">
-      <p data-en="Guerilla Security Service Limited (GSSL) is a security service organization based in Narayanganj, Bangladesh. We focus on dependable security support for businesses, properties and organizations through disciplined personnel and responsible operational management."
-        data-bn="গেরিলা সিকিউরিটি সার্ভিস লিমিটেড (GSSL) নারায়ণগঞ্জ, বাংলাদেশভিত্তিক একটি নিরাপত্তা সেবা প্রতিষ্ঠান। শৃঙ্খলাবদ্ধ জনবল ও দায়িত্বশীল পরিচালনার মাধ্যমে ব্যবসা প্রতিষ্ঠান, সম্পদ ও বিভিন্ন প্রতিষ্ঠানের জন্য নির্ভরযোগ্য নিরাপত্তা সহায়তা প্রদান আমাদের লক্ষ্য।">
-      </p>
-      <p data-en="Our service philosophy is simple: understand the client's security needs, deploy suitable personnel and maintain accountability throughout the assignment."
-        data-bn="আমাদের সেবাদর্শন সহজ: ক্লায়েন্টের নিরাপত্তার প্রয়োজন বুঝে উপযুক্ত জনবল নিয়োগ করা এবং পুরো দায়িত্বকালীন সময়ে জবাবদিহিতা বজায় রাখা।">
-      </p>
-      <a class="text-link" href="#contact" data-en="Talk to GSSL →" data-bn="GSSL-এর সাথে যোগাযোগ করুন →"></a>
+        <p data-en="Guerilla Security Service Limited (GSSL) is a security service organization based in Narayanganj, Bangladesh. We focus on dependable security support for businesses, properties and organizations through disciplined personnel and responsible operational management."
+          data-bn="গেরিলা সিকিউরিটি সার্ভিস লিমিটেড (GSSL) নারায়ণগঞ্জ, বাংলাদেশভিত্তিক একটি নিরাপত্তা সেবা প্রতিষ্ঠান। শৃঙ্খলাবদ্ধ জনবল ও দায়িত্বশীল পরিচালনার মাধ্যমে ব্যবসা প্রতিষ্ঠান, সম্পদ ও বিভিন্ন প্রতিষ্ঠানের জন্য নির্ভরযোগ্য নিরাপত্তা সহায়তা প্রদান আমাদের লক্ষ্য।">
+        </p>
+        <p data-en="Our service philosophy is simple: understand the client's security needs, deploy suitable personnel and maintain accountability throughout the assignment."
+          data-bn="আমাদের সেবাদর্শন সহজ: ক্লায়েন্টের নিরাপত্তার প্রয়োজন বুঝে উপযুক্ত জনবল নিয়োগ করা এবং পুরো দায়িত্বকালীন সময়ে জবাবদিহিতা বজায় রাখা।" >
+        </p>
+          <div class="about-cta">
+            <a class="text-link" href="#contact" data-en="Talk to GSSL →" data-bn="GSSL-এর সাথে যোগাযোগ করুন →"></a>
+          </div>
     </div>
   </div>
 </section>
@@ -234,7 +236,7 @@
         <p data-en="Explore our projects, events, and memorable moments. &lt;/span&gt;" class="gallery-subtitle"
           data-bn="কাজের ফাঁকে স্মরণীয় কিছু মুহূর্ত"></p>
       </div>
-      <a href="#" class="gallery-cta-btn" data-bn="পুরো গ্যালারি দেখুন  &rarr;"
+      <a href="{% url 'gallery' %}" class="gallery-cta-btn" data-bn="পুরো গ্যালারি দেখুন  &rarr;"
         data-en="View All Gallery &rarr;"></a>
     </div>
     <div class="gallery-grid">
@@ -285,7 +287,7 @@
       </a>
     </div>
     <div class="gallery-mobile-footer">
-      <a href="/gallery" class="gallery-cta-btn">View All Gallery &rarr;</a>
+      <a href="{% url 'gallery' %}" class="gallery-cta-btn" data-en="View All Gallery" data-bn="পুরো গ্যালারি দেখুন">View All Gallery &rarr;</a>
     </div>
   </div>
 </section>
