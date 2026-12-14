@@ -1454,7 +1454,30 @@ a:hover {
     margin-top: .5rem;
 }
 
+.desktop {
+    display: block;
+}
+
+.mobile {
+    display: none;
+}
+
+.about-text {
+    margin-top: 50px;
+}
+
+.success-image {
+    margin-top: 38px;
+}
+
 @media(max-width: 980px) {
+    .desktop {
+        display: none;
+    }
+
+    .mobile {
+        display: block;
+    }
 
     .nav {
 
