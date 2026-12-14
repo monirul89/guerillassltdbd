@@ -238,17 +238,20 @@
         data-en="View All Gallery &rarr;"></a>
     </div>
     <div class="gallery-grid">
-      <a href="{% static 'assets/gallery/Clining-time.jpeg' %}" data-lightbox="home-gallery"
+      <a href="https://test.guerillassltdbd.com/media/gallery/front-end.jpeg" data-lightbox="home-gallery"
         data-title="Project Showcase" class="gallery-item gallery-item-featured">
-        <img src="{% static 'assets/gallery/Clining-time.jpeg' %}" alt="Clining Time" loading="lazy">
+        <img src="https://test.guerillassltdbd.com/media/gallery/front-end.jpeg" alt="Clining Time" loading="lazy">
         <span class="gallery-caption">Clining Time</span>
       </a>
-      <a href="{% static 'assets/gallery/Brefing-time.jpeg' %}" data-lightbox="home-gallery" data-title="Team Workshop"
-        class="gallery-item">
-        <img src="{% static 'assets/gallery/Brefing-time.jpeg' %}" alt="Brefing Time" loading="lazy">
-        <span class="gallery-caption">Brefing Time</span>
-      </a>
-      <a href="{% static 'assets/gallery/gssl7.jpeg' %}" data-lightbox="home-gallery" data-title="Client Event"
+
+      {% for item in galleries %}
+        <a href="{{ item.desktop_file.url }}" data-lightbox="main-gallery" data-title="{{ item.title }}" class="gallery-item">
+          <img class="card-img-top gallery-img" src="{{ item.desktop_file.url }}" alt="{{ item.title }}">
+          <span class="gallery-caption">Brefing Time</span>
+        </a>
+      {% endfor %}
+
+      {% comment %} <a href="{% static 'assets/gallery/gssl7.jpeg' %}" data-lightbox="home-gallery" data-title="Client Event"
         class="gallery-item">
         <img src="{% static 'assets/gallery/gssl7.jpeg' %}" alt="Tranning Time" loading="lazy">
         <span class="gallery-caption">Tranning Time</span>
@@ -262,7 +265,7 @@
         data-title="Community Meetup" class="gallery-item">
         <img src="{% static 'assets/gallery/Meeting-time.jpeg' %}" alt="Meeting time" loading="lazy">
         <span class="gallery-caption">Meeting time</span>
-      </a>
+      </a> {% endcomment %}
     </div>
     <div class="hide-box" style="display: none;">
       <a href="{% static 'assets/gallery/Cliner.jpeg' %}" data-lightbox="home-gallery" data-title="Community Meetup"

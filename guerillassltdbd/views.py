@@ -39,8 +39,7 @@ def home(request):
 
 # Gallery
 def gallery(request):
-    galleries = Gallery.objects.filter(is_active=True).order_by('-created_at')[:4]
-    
+    galleries = Gallery.objects.filter(is_active=True).order_by('-created_at')
     context = {
             'galleries': galleries,
         }

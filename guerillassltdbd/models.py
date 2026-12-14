@@ -241,15 +241,15 @@ class Banner(models.Model):
 class Gallery(models.Model):
     title = models.CharField(max_length=100, blank=True)
     desktop_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
-    mobile_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def get_file_type(self, file_field):
+        if not file_field or not file_field.name:
+            return ''
         ext = os.path.splitext(file_field.name)[1].lower()
         if ext in ALLOWED_VIDEO_EXTENSIONS:
             return 'video'
-
         return 'image'
 
     def __str__(self):
