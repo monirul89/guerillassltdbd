@@ -2,7 +2,7 @@ from django.contrib import admin
 import os
 from django import forms
 from django.utils.html import format_html
-from .models import ContactUs, Blog, Service, ClientTestimonial, PricePlan, Gallery, SEO, BlogCategory, NewsletterSubscription, Banner, Consultation, MajorClient
+from .models import ContactUs, Blog, Inquiry, Service, ClientTestimonial, PricePlan, Gallery, SEO, BlogCategory, NewsletterSubscription, Banner, Consultation, MajorClient
 
 
 @admin.register(SEO)
@@ -218,3 +218,11 @@ class MajorClientAdmin(admin.ModelAdmin):
 
     logo_preview.short_description = 'Logo'
 
+
+@admin.register(Inquiry)
+class InquiryAdmin(admin.ModelAdmin):
+    list_display = ("name", "phone", "email", "service", "created_at")
+    list_filter = ("service", "created_at")
+    search_fields = ("name", "phone", "email", "message")
+    readonly_fields = ("created_at",)
+    ordering = ("-created_at",)
