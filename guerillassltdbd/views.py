@@ -47,6 +47,16 @@ def gallery(request):
     return render(request, 'gallery/gallery.html', context)
 
 
+# About us
+# def about_us(request):
+#     galleries = About.objects.filter()
+    
+#     context = {
+#             'about': About,
+#         }
+#     return render(request, 'gallery/gallery.html', context)
+
+
 # Our Services
 def our_services(request):
     if request.method == 'POST':
