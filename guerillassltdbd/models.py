@@ -241,15 +241,15 @@ class Banner(models.Model):
 class Gallery(models.Model):
     title = models.CharField(max_length=100, blank=True)
     desktop_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
-    mobile_file = models.FileField(upload_to='gallery/', validators=[validate_banner_file])
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def get_file_type(self, file_field):
+        if not file_field or not file_field.name:
+            return ''
         ext = os.path.splitext(file_field.name)[1].lower()
         if ext in ALLOWED_VIDEO_EXTENSIONS:
             return 'video'
-
         return 'image'
 
     def __str__(self):
@@ -285,3 +285,24 @@ class MajorClient(models.Model):
     def __str__(self):
         return self.name
 
+
+# Inquiry
+class Inquiry(models.Model):
+    SERVICE_CHOICES = [
+        ("corporate", "Corporate Security"),
+        ("industrial", "Industrial Security"),
+        ("commercial", "Commercial Security"),
+        ("residential", "Residential Security"),
+        ("event", "Event & Special Security"),
+    ]
+
+    name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=30)
+    email = models.EmailField(max_length=100)
+    service = models.CharField(max_length=50, choices=SERVICE_CHOICES)
+    message = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+def __str__(self):
+    return f"{self.name} - {self.get_service_display()} ({self.created_at.strftime('%Y-%m-%d %H:%M')})"

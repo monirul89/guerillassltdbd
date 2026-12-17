@@ -48,7 +48,7 @@
         <button class="menu-btn" aria-label="Open menu">☰</button>
         <nav class="nav">
           <a href="{% url 'home' %}" data-en="Home" data-bn="হোম"></a>
-          <a href="{% url 'home' %}#about" data-en="About Us" data-bn="আমাদের সম্পর্কে"></a>
+          <a href="{% url 'about_us' %}" data-en="About Us" data-bn="আমাদের সম্পর্কে"></a>
           <a href="{% url 'home' %}#services" data-en="Services" data-bn="সেবাসমূহ"></a>
           <a href="{% url 'home' %}#why-us" data-en="Why GSSL" data-bn="কেন GSSL"></a>
           <a href="{% url 'home' %}#management" data-en="Management" data-bn="পরিচালনা"></a>
@@ -90,6 +90,7 @@
           <a href="#services" data-en="Services" data-bn="সেবাসমূহ"></a>
           <a href="#why-us" data-en="Why GSSL" data-bn="কেন GSSL"></a>
           <a href="#contact" data-en="Contact" data-bn="যোগাযোগ"></a>
+          <a href="{% url 'gallery' %}" data-en="Gallery" data-bn="গ্যালারি"></a>
         </div>
 
         <div>

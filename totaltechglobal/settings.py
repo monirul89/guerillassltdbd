@@ -14,7 +14,6 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
-
 # Application definition
 
 INSTALLED_APPS = [
@@ -65,7 +64,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'totaltechglobal.wsgi.application'
 
-
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
@@ -90,7 +88,6 @@ DATABASES = {
 #     }
 # }
 
-
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
 
@@ -109,7 +106,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
@@ -120,8 +116,6 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
-
-
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
@@ -141,14 +135,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_USE_TLS = True
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_HOST_USER = "monirul89@gmail.com"
-EMAIL_HOST_PASSWORD = 'wqzx ztpi pkzo gpxc'
+EMAIL_HOST_USER = "guerillassltdbd@gmail.com"
+EMAIL_HOST_PASSWORD = 'dbuw tbss eoqf bzbl'
 EMAIL_PORT = '587'
-DEFAULT_FROM_EMAIL = 'monirul89@gmail.com'
+DEFAULT_FROM_EMAIL = 'guerillassltdbd@gmail.com'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-
 
 CKEDITOR_UPLOAD_PATH = "content/ckeditor/"
 

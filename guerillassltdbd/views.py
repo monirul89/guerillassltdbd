@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import ContactUs, Blog, Service, ClientTestimonial, PricePlan, NewsletterSubscription, BlogCategory, Banner, Consultation, MajorClient, Gallery
+from .models import ContactUs, Blog, Inquiry, Service, ClientTestimonial, PricePlan, NewsletterSubscription, BlogCategory, Banner, Consultation, MajorClient, Gallery
 from django.contrib import messages
 from django.views.decorators.csrf import csrf_exempt
 from django.core.exceptions import ValidationError
@@ -9,7 +9,7 @@ from django.core.mail.message import BadHeaderError
 from django.contrib import messages
 from django.conf import settings
 from django.core.mail import EmailMessage
-
+from django.template.loader import render_to_string
 import logging
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -39,9 +39,11 @@ def home(request):
 
 # Gallery
 def gallery(request):
-    galleries = Gallery.objects.filter(is_active=True).order_by('-created_at')[:4]
+    galleries = Gallery.objects.filter(is_active=True).order_by('-created_at')
+    thumbnail_galleries = galleries
     
     context = {
+            'thumbnail_galleries': thumbnail_galleries,
             'galleries': galleries,
         }
     return render(request, 'gallery/gallery.html', context)
@@ -119,9 +121,7 @@ def our_services(request):
             admin_email = 'monirul89@gmail.com'
 
             try:
-                # Send email to admin 
                 print("DEFAULT_FROM_EMAIL: ", settings.DEFAULT_FROM_EMAIL)
-                # Optional: Send confirmation email to user
                 user_subject = "Thank you for contacting us"
                 user_body = f"Hi {first_name},\n\nThank you for reaching out. We have received your message regarding '{service.title}' and will get back to you soon.\n\nBest regards,\nYour Company Team"
 
@@ -289,51 +289,85 @@ def services_detail(request, slug):
 
 
 def mail_send_b(request):
+    if request.method != "POST":
+        return redirect(f"{reverse('home')}#contact")
+
     name = request.POST.get("name")
     phone = request.POST.get("phone")
     email = request.POST.get("email")
     service = request.POST.get("service")
-    message = request.POST.get("message")    
+    message_text = request.POST.get("message")
 
-    if request.method == "POST":
-        name = request.POST.get("name")
-        phone = request.POST.get("phone")
-        email = request.POST.get("email")
-        service = request.POST.get("service")
-        message_text = request.POST.get("message")
-        
     # Basic server-side validation
     if not all([name, phone, email, service, message_text]):
         messages.error(request, "Please fill in all required fields.")
         return redirect(request.META.get("HTTP_REFERER", "/"))
 
     # 1. Save to Database
-    # inquiry = Inquiry.objects.create(
-    #     name=name,
-    #     phone=phone,
-    #     email=email,
-    #     service=service,
-    #     message=message_text,
-    # )
+    inquiry = Inquiry.objects.create(
+        name=name,
+        phone=phone,
+        email=email,
+        service=service,
+        message=message_text,
+    )
 
-    # subject = f"New Inquiry: {inquiry.get_service_display()} from {name}"
-    subject = f"New Inquiry: from {name}"
+    service_display = inquiry.get_service_display()
+    admin_recipients = ["mo7rul@gmail.com"]
+    from_addr = settings.DEFAULT_FROM_EMAIL
+
+    admin_subject = f"New Inquiry: {service_display} from {name}"
+    admin_plain_body = (
+        f"Name: {name}\n"
+        f"Phone: {phone}\n"
+        f"Email: {email}\n"
+        f"Service: {service_display}\n"
+        f"Message: {message_text}"
+    )
+
+    user_subject = f"Thank you, {name}!"
+    user_plain_body = (
+        f"Thank you, {name}! Your registration for {service_display} has been "
+        f"successfully submitted. We will contact you soon."
+    )
+
+    email_context = {
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "service": service_display,
+        "message": message_text,
+        "inquiry": inquiry,
+    }
+
+    admin_html_message = render_to_string("emails/inquiry_admin.html", email_context)
+    user_html_message = render_to_string("emails/inquiry_user.html", email_context)
+    
+    print("DEBUG FORM DATA:", {
+            "name": name,
+            "phone": phone,
+            "email": email,
+            "service": service_display,
+            "message": message_text,
+        })
+    print("DEBUG ADMIN HTML:", admin_html_message)
 
     try:
-
-        sent_count = send_mail(
-            subject=subject,
-            message=name + "\n" + phone + "\n" + email + "\n" + service + "\n" + message,
-            from_email="monirul89@gmail.com",
-            recipient_list=["mo7rul@gmail.com", "monir7team@gmail.com", ],
+        admin_sent = send_mail(
+            subject=admin_subject,
+            message=admin_plain_body,
+            from_email=from_addr,
+            recipient_list=admin_recipients,
+            html_message=admin_html_message,
             fail_silently=False,
         )
 
-        sent_count = send_mail(
-            subject=f"Thank you, {name}!",
-            message=f'Thank you, {name}! Your registration for {service} has been' + ' successfully submitted. We will contact you soon.',
-            from_email="monirul89@gmail.com",
+        user_sent = send_mail(
+            subject=user_subject,
+            message=user_plain_body,
+            from_email=from_addr,
             recipient_list=[email],
+            html_message=user_html_message,
             fail_silently=False,
         )
 
@@ -341,27 +375,68 @@ def mail_send_b(request):
         logger.exception("Failed to send GSSL website inquiry email.")
         messages.error(request, f"Error: {e}")
     else:
-        if sent_count:
+        if user_sent or admin_sent:
             messages.success(request, "Thank you. Your inquiry has been sent.")
         else:
             messages.error(request, "Email backend did not send the message.")
 
     return redirect(f"{reverse('home')}#contact")
 
-    # if request.method == 'POST':
-    #     try:
-    #         send_mail(
-    #             subject='Test Email',
-    #             message='Hello! This is an email from Django.',
-    #             from_email=settings.EMAIL_HOST_USER,
-    #             recipient_list=['monirul89@gmail.com','mo7rul@gmail.com'],
-    #             fail_silently=False,
-    #         )
+# def mail_send_b(request):
+#     name = request.POST.get("name")
+#     phone = request.POST.get("phone")
+#     email = request.POST.get("email")
+#     service = request.POST.get("service")
+#     message = request.POST.get("message")    
 
-    #         messages.success(request, 'Email sent successfully!')
-    #     except Exception as e:
-    #         messages.error(request, f'Email sending failed: {e}')
+#     if request.method == "POST":
+#         name = request.POST.get("name")
+#         phone = request.POST.get("phone")
+#         email = request.POST.get("email")
+#         service = request.POST.get("service")
+#         message_text = request.POST.get("message")
+        
+#     if not all([name, phone, email, service, message_text]):
+#         messages.error(request, "Please fill in all required fields.")
+#         return redirect(request.META.get("HTTP_REFERER", "/"))
 
-    #     return redirect('home')
+#     # 1. Save to Database
+#     inquiry = Inquiry.objects.create(
+#         name=name,
+#         phone=phone,
+#         email=email,
+#         service=service,
+#         message=message_text,
+#     )
 
-    # return redirect('home')
+#     subject = f"New Inquiry: {inquiry.get_service_display()} from {name}"
+
+#     try:
+
+#         sent_count = send_mail(
+#             subject=subject,
+#             message=name + "\n" + phone + "\n" + email + "\n" + service + "\n" + message,
+#             from_email="monirul89@gmail.com",
+#             recipient_list=["mo7rul@gmail.com", "monir7team@gmail.com", ],
+#             fail_silently=False,
+#         )
+
+#         sent_count = send_mail(
+#             subject=f"Thank you, {name}!",
+#             message=f'Thank you, {name}! Your registration for {service} has been' + ' successfully submitted. We will contact you soon.',
+#             from_email="monirul89@gmail.com",
+#             recipient_list=[email],
+#             fail_silently=False,
+#         )
+
+#     except Exception as e:
+#         logger.exception("Failed to send GSSL website inquiry email.")
+#         messages.error(request, f"Error: {e}")
+#     else:
+#         if sent_count:
+#             messages.success(request, "Thank you. Your inquiry has been sent.")
+#         else:
+#             messages.error(request, "Email backend did not send the message.")
+
+#     return redirect(f"{reverse('home')}#contact")
+
