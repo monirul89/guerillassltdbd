@@ -12,14 +12,15 @@
         box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
     }
     .gallery-img {
-        height: 220px;
+        height: auto;
         width: 100%;
-        object-fit: cover;
+        object-fit: inherit;
         cursor: zoom-in;
         transition: transform 0.3s ease;
     }
     .gallery-card:hover .gallery-img {
         transform: scale(1.03);
+        height: auto;
     }
 </style>
 {% endblock %}

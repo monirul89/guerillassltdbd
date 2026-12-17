@@ -40,7 +40,10 @@ def home(request):
 # Gallery
 def gallery(request):
     galleries = Gallery.objects.filter(is_active=True).order_by('-created_at')
+    thumbnail_galleries = galleries
+    
     context = {
+            'thumbnail_galleries': thumbnail_galleries,
             'galleries': galleries,
         }
     return render(request, 'gallery/gallery.html', context)
